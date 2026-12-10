@@ -1,0 +1,2133 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Petualangan Coding SDIT Tihamah — ASLM Ganjil 2026/2027</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Fredoka & Nunito for friendly kid-oriented typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --font-display: 'Fredoka', cursive, sans-serif;
+      --font-body: 'Nunito', sans-serif;
+    }
+
+    body {
+      font-family: var(--font-body);
+      background: radial-gradient(circle at top left, #e0f2fe 0%, #f0fdf4 45%, #fef9c3 100%);
+      min-height: 100vh;
+      color: #1e293b;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: var(--font-display);
+    }
+
+    /* Animated floating robot & background shapes */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-10px) rotate(2deg); }
+    }
+    .animate-float {
+      animation: floatSlow 3.4s ease-in-out infinite;
+    }
+
+    @keyframes popIn {
+      0% { transform: scale(0.85); opacity: 0; }
+      70% { transform: scale(1.03); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .animate-pop {
+      animation: popIn 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-8px); }
+      40% { transform: translateX(8px); }
+      60% { transform: translateX(-6px); }
+      80% { transform: translateX(6px); }
+    }
+    .animate-shake {
+      animation: shake 0.4s ease-in-out;
+    }
+
+    @keyframes drivePast {
+      0% { left: 4%; }
+      100% { left: 82%; }
+    }
+    @keyframes driveStop {
+      0% { left: 4%; }
+      100% { left: 53%; }
+    }
+    .car-run-bug {
+      animation: drivePast 1.6s cubic-bezier(0.25, 0.8, 0.25, 1) forwards;
+    }
+    .car-run-fixed {
+      animation: driveStop 1.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* 3D Arcade / Kid-friendly Tactile Buttons */
+    .btn-3d {
+      transition: all 0.15s ease;
+      box-shadow: 0 5px 0 rgba(15, 23, 42, 0.22);
+    }
+    .btn-3d:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 7px 0 rgba(15, 23, 42, 0.22);
+    }
+    .btn-3d:active:not(:disabled) {
+      transform: translateY(3px);
+      box-shadow: 0 2px 0 rgba(15, 23, 42, 0.22);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #2563eb 0%, #3b82f6 100%);
+      box-shadow: 0 5px 0 #1d4ed8;
+      color: white;
+    }
+    .btn-primary:hover:not(:disabled) {
+      box-shadow: 0 7px 0 #1d4ed8;
+    }
+    .btn-primary:active:not(:disabled) {
+      box-shadow: 0 2px 0 #1d4ed8;
+    }
+
+    .btn-emerald {
+      background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+      box-shadow: 0 5px 0 #047857;
+      color: white;
+    }
+    .btn-emerald:hover:not(:disabled) {
+      box-shadow: 0 7px 0 #047857;
+    }
+    .btn-emerald:active:not(:disabled) {
+      box-shadow: 0 2px 0 #047857;
+    }
+
+    .btn-amber {
+      background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+      box-shadow: 0 5px 0 #b45309;
+      color: white;
+    }
+    .btn-amber:hover:not(:disabled) {
+      box-shadow: 0 7px 0 #b45309;
+    }
+    .btn-amber:active:not(:disabled) {
+      box-shadow: 0 2px 0 #b45309;
+    }
+
+    /* Confetti Canvas */
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 60;
+    }
+
+    /* Print Styling for Certificate/Report */
+    @media print {
+      body {
+        background: #ffffff !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      #screen-report {
+        box-shadow: none !important;
+        border: 2px solid #cbd5e1 !important;
+      }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-amber-200 selection:text-slate-900">
+
+  <!-- Confetti Canvas -->
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- Top Navigation / HUD Bar -->
+  <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b-2 border-sky-100 shadow-sm no-print">
+    <div class="max-w-5xl mx-auto px-4 py-2.5 flex flex-wrap items-center justify-between gap-2">
+      <!-- Brand / School -->
+      <div class="flex items-center gap-2.5">
+        <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-sky-500 to-indigo-600 flex items-center justify-center text-white shadow-md">
+          <!-- Cute Mini Robot SVG Icon -->
+          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="8" width="18" height="12" rx="4" />
+            <path d="M12 2v6" />
+            <circle cx="12" cy="2" r="1.5" fill="currentColor" />
+            <circle cx="8.5" cy="13.5" r="1.5" fill="currentColor" />
+            <circle cx="15.5" cy="13.5" r="1.5" fill="currentColor" />
+            <path d="M9 17h6" />
+          </svg>
+        </div>
+        <div>
+          <span class="font-display font-bold text-base sm:text-lg text-slate-800 leading-tight block">Petualangan Coding</span>
+          <span class="text-xs font-bold text-sky-600 block">SDIT Tihamah • ASLM Ganjil 2026/2027</span>
+        </div>
+      </div>
+
+      <!-- Live Game Stats (Hidden on Start Screen) -->
+      <div id="hud-stats" class="hidden items-center gap-2 sm:gap-3">
+        <!-- Player Pill -->
+        <div class="hidden md:flex items-center gap-1.5 bg-slate-100 px-3 py-1.5 rounded-full text-xs font-bold text-slate-700">
+          <span>🧑‍💻</span>
+          <span id="hud-player-info">Siswa • Kelas 4</span>
+        </div>
+
+        <!-- Streak Pill -->
+        <div id="hud-streak-box" class="flex items-center gap-1 bg-orange-100 text-orange-700 px-3 py-1.5 rounded-full text-xs sm:text-sm font-extrabold border border-orange-200 transition-transform">
+          <span>🔥</span>
+          <span id="hud-streak">0</span>
+        </div>
+
+        <!-- Score / Coins Pill -->
+        <div class="flex items-center gap-1.5 bg-amber-100 text-amber-800 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-extrabold border border-amber-300 shadow-inner">
+          <span>🪙</span>
+          <span id="hud-score">0</span>
+          <span class="hidden sm:inline text-xs font-bold">Poin</span>
+        </div>
+      </div>
+
+      <!-- Audio Toggle & Home Button -->
+      <div class="flex items-center gap-2">
+        <button id="btn-sound-toggle" type="button" onclick="toggleSound()" title="Suara Efek"
+          class="p-2.5 rounded-xl bg-sky-50 hover:bg-sky-100 text-sky-700 border border-sky-200 transition active:scale-95">
+          <span id="sound-icon" class="text-base leading-none">🔊</span>
+        </button>
+        <button id="btn-home-nav" type="button" onclick="confirmReturnHome()" title="Kembali ke Awal"
+          class="hidden p-2.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200 text-xs font-bold transition active:scale-95">
+          🏠 Awal
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Custom Non-Blocking Modal Dialog (Replaces alert/confirm) -->
+  <div id="custom-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border-4 border-sky-200 animate-pop text-center">
+      <div id="modal-emoji" class="text-5xl mb-3">🤖</div>
+      <h3 id="modal-title" class="font-display text-xl font-bold text-slate-800 mb-2">Judul Pesan</h3>
+      <p id="modal-message" class="text-slate-600 text-sm sm:text-base mb-6 leading-relaxed">Isi pesan.</p>
+      <div id="modal-actions" class="flex flex-wrap justify-center gap-3">
+        <!-- Buttons injected dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN CONTAINER -->
+  <main class="max-w-4xl mx-auto px-4 py-6 sm:py-8">
+
+    <!-- ========================================================= -->
+    <!-- SCREEN 1: START SCREEN                                    -->
+    <!-- ========================================================= -->
+    <section id="screen-start" class="animate-pop">
+      <div class="bg-white rounded-3xl shadow-xl border-4 border-sky-200 overflow-hidden">
+        <!-- Colorful Hero Banner -->
+        <div class="bg-gradient-to-r from-sky-500 via-indigo-500 to-purple-600 p-6 sm:p-8 text-white relative overflow-hidden">
+          <!-- Decorative circles -->
+          <div class="absolute -right-8 -top-8 w-40 h-40 rounded-full bg-white/10"></div>
+          <div class="absolute left-1/3 -bottom-12 w-32 h-32 rounded-full bg-amber-300/20"></div>
+
+          <div class="flex flex-col md:flex-row items-center gap-6 relative z-10">
+            <!-- Mascot Robot Illustration -->
+            <div class="w-28 h-28 sm:w-32 sm:h-32 shrink-0 bg-white/20 backdrop-blur-sm rounded-3xl p-3 flex items-center justify-center border-2 border-white/40 animate-float shadow-lg">
+              <svg viewBox="0 0 120 120" class="w-full h-full">
+                <!-- Antenna -->
+                <line x1="60" y1="10" x2="60" y2="26" stroke="#fde047" stroke-width="6" stroke-linecap="round" />
+                <circle cx="60" cy="10" r="7" fill="#facc15" />
+                <!-- Ears -->
+                <rect x="12" y="46" width="10" height="24" rx="5" fill="#38bdf8" />
+                <rect x="98" y="46" width="10" height="24" rx="5" fill="#38bdf8" />
+                <!-- Head -->
+                <rect x="22" y="26" width="76" height="62" rx="18" fill="#ffffff" />
+                <!-- Visor -->
+                <rect x="32" y="38" width="56" height="28" rx="10" fill="#1e293b" />
+                <!-- Happy Eyes -->
+                <circle cx="46" cy="52" r="6" fill="#38bdf8" />
+                <circle cx="48" cy="50" r="2" fill="#ffffff" />
+                <circle cx="74" cy="52" r="6" fill="#38bdf8" />
+                <circle cx="76" cy="50" r="2" fill="#ffffff" />
+                <!-- Smile -->
+                <path d="M48 75 Q60 83 72 75" stroke="#10b981" stroke-width="4.5" stroke-linecap="round" fill="none" />
+                <!-- Body badge -->
+                <rect x="36" y="92" width="48" height="20" rx="10" fill="#fde047" />
+                <text x="60" y="106" text-anchor="middle" font-size="11" font-weight="bold" fill="#1e293b" font-family="monospace">&lt;CODE/&gt;</text>
+              </svg>
+            </div>
+
+            <div class="text-center md:text-left">
+              <span class="inline-block bg-amber-300 text-slate-900 font-extrabold text-xs px-3 py-1 rounded-full uppercase tracking-wider mb-2 shadow-xs">
+                ✨ Latihan Interaktif ASLM Ganjil 2026/2027
+              </span>
+              <h1 class="font-display text-2xl sm:text-4xl font-bold leading-tight mb-2 drop-shadow-xs">
+                Petualangan Coding SDIT Tihamah
+              </h1>
+              <p class="text-sky-100 text-sm sm:text-base max-w-xl">
+                Ayo bantu <strong>Robo-Tihamah</strong> menyelesaikan <strong>15 Kuis Logika</strong> dan <strong>5 Misi Cerita Interaktif</strong> untuk menjadi Juara Coding!
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Form Input & Mode Selection -->
+        <div class="p-6 sm:p-8 space-y-6">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <!-- Student Name -->
+            <div>
+              <label for="input-name" class="block text-sm font-extrabold text-slate-700 mb-1.5">
+                🧑‍🎓 Nama Lengkap Murid
+              </label>
+              <input id="input-name" type="text" placeholder="Contoh: Ahmad Fauzan"
+                class="w-full px-4 py-3 rounded-2xl border-2 border-slate-200 focus:border-sky-500 focus:ring-4 focus:ring-sky-100 outline-none font-bold text-slate-800 transition" />
+            </div>
+
+            <!-- Class Selection -->
+            <div>
+              <label class="block text-sm font-extrabold text-slate-700 mb-1.5">
+                🏫 Pilih Kelas
+              </label>
+              <div class="grid grid-cols-3 gap-2" id="class-selector">
+                <button type="button" onclick="selectClass('Kelas 4')" data-class="Kelas 4"
+                  class="class-btn py-3 px-2 rounded-2xl border-2 border-sky-500 bg-sky-50 text-sky-700 font-extrabold text-sm transition cursor-pointer">
+                  Kelas 4
+                </button>
+                <button type="button" onclick="selectClass('Kelas 5')" data-class="Kelas 5"
+                  class="class-btn py-3 px-2 rounded-2xl border-2 border-slate-200 bg-white text-slate-600 hover:border-sky-300 font-extrabold text-sm transition cursor-pointer">
+                  Kelas 5
+                </button>
+                <button type="button" onclick="selectClass('Kelas 6')" data-class="Kelas 6"
+                  class="class-btn py-3 px-2 rounded-2xl border-2 border-slate-200 bg-white text-slate-600 hover:border-sky-300 font-extrabold text-sm transition cursor-pointer">
+                  Kelas 6
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Syllabus Overview Badges -->
+          <div class="bg-slate-50 rounded-2xl p-4 border-2 border-slate-100">
+            <p class="text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-2.5">
+              📚 Materi Petualangan (6 Topik Kisi-Kisi):
+            </p>
+            <div class="flex flex-wrap gap-2 text-xs font-bold">
+              <span class="px-3 py-1.5 rounded-xl bg-blue-100 text-blue-800">🧩 Dekomposisi & Abstraksi</span>
+              <span class="px-3 py-1.5 rounded-xl bg-purple-100 text-purple-800">📜 Pseudocode Sederhana</span>
+              <span class="px-3 py-1.5 rounded-xl bg-emerald-100 text-emerald-800">🔢 Pengenalan Pola</span>
+              <span class="px-3 py-1.5 rounded-xl bg-amber-100 text-amber-800">🚗 Pemecahan Masalah</span>
+              <span class="px-3 py-1.5 rounded-xl bg-rose-100 text-rose-800">🔐 Informasi Pribadi Digital</span>
+              <span class="px-3 py-1.5 rounded-xl bg-cyan-100 text-cyan-800">🤝 Etika Dunia Digital</span>
+            </div>
+          </div>
+
+          <!-- Game Mode Buttons -->
+          <div class="space-y-3">
+            <p class="text-sm font-extrabold text-slate-700 text-center">Pilih Mode Bermain:</p>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+              <!-- Unified Full Adventure -->
+              <button type="button" onclick="startGame('full')"
+                class="btn-3d btn-emerald rounded-2xl p-4 text-left flex flex-col justify-between cursor-pointer md:col-span-1">
+                <div>
+                  <span class="inline-block bg-white/25 text-white text-[11px] font-extrabold px-2.5 py-0.5 rounded-full mb-1.5">
+                    ⭐ DIREKOMENDASIKAN
+                  </span>
+                  <h3 class="font-display text-lg font-bold leading-snug">Petualangan Lengkap</h3>
+                  <p class="text-xs text-emerald-50 mt-1">Misi 1 (15 Pilihan Ganda) + Misi 2 (5 Esai Interaktif)</p>
+                </div>
+                <div class="mt-3 text-xs font-extrabold flex items-center justify-between bg-black/15 px-3 py-1.5 rounded-xl">
+                  <span>Mulai Semua</span>
+                  <span>🚀</span>
+                </div>
+              </button>
+
+              <!-- Mission 1 Only -->
+              <button type="button" onclick="startGame('quiz')"
+                class="btn-3d btn-primary rounded-2xl p-4 text-left flex flex-col justify-between cursor-pointer">
+                <div>
+                  <span class="inline-block bg-white/25 text-white text-[11px] font-extrabold px-2.5 py-0.5 rounded-full mb-1.5">
+                    MISI 1
+                  </span>
+                  <h3 class="font-display text-lg font-bold leading-snug">Kuis Pilihan Ganda</h3>
+                  <p class="text-xs text-sky-100 mt-1">15 soal interaktif dengan acak urutan jawaban & penjelasan</p>
+                </div>
+                <div class="mt-3 text-xs font-extrabold flex items-center justify-between bg-black/15 px-3 py-1.5 rounded-xl">
+                  <span>15 Soal Kuis</span>
+                  <span>🎯</span>
+                </div>
+              </button>
+
+              <!-- Mission 2 Only -->
+              <button type="button" onclick="startGame('story')"
+                class="btn-3d btn-amber rounded-2xl p-4 text-left flex flex-col justify-between cursor-pointer">
+                <div>
+                  <span class="inline-block bg-white/25 text-white text-[11px] font-extrabold px-2.5 py-0.5 rounded-full mb-1.5">
+                    MISI 2
+                  </span>
+                  <h3 class="font-display text-lg font-bold leading-snug">Simulasi Esai Cerita</h3>
+                  <p class="text-xs text-amber-50 mt-1">5 tantangan simulasi praktik & refleksi jawaban tertulis</p>
+                </div>
+                <div class="mt-3 text-xs font-extrabold flex items-center justify-between bg-black/15 px-3 py-1.5 rounded-xl">
+                  <span>5 Misi Cerita</span>
+                  <span>🛠️</span>
+                </div>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- SCREEN 2: MISSION 1 - MULTIPLE CHOICE QUIZ (15 QUESTIONS) -->
+    <!-- ========================================================= -->
+    <section id="screen-quiz" class="hidden animate-pop">
+      <!-- Progress Header -->
+      <div class="bg-white rounded-3xl p-4 sm:p-5 shadow-md border-2 border-sky-100 mb-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+          <div class="flex items-center gap-2">
+            <span class="bg-sky-100 text-sky-700 font-extrabold text-xs px-3 py-1 rounded-full">
+              MISI 1: KUIS PILIHAN GANDA
+            </span>
+            <span id="quiz-topic-badge" class="bg-purple-100 text-purple-700 font-bold text-xs px-3 py-1 rounded-full">
+              Topik
+            </span>
+          </div>
+          <span id="quiz-counter" class="font-display font-bold text-slate-700 text-sm sm:text-base">
+            Soal 1 / 15
+          </span>
+        </div>
+
+        <!-- Progress Bar -->
+        <div class="w-full h-3.5 bg-slate-100 rounded-full overflow-hidden p-0.5 border border-slate-200">
+          <div id="quiz-progress-bar" class="h-full bg-gradient-to-r from-sky-400 to-indigo-500 rounded-full transition-all duration-500" style="width: 6.6%"></div>
+        </div>
+      </div>
+
+      <!-- Question Card -->
+      <div id="quiz-card" class="bg-white rounded-3xl p-6 sm:p-8 shadow-xl border-4 border-sky-200">
+        <!-- Question Text & Optional Visual Box -->
+        <div class="mb-6">
+          <div id="quiz-question-text" class="text-lg sm:text-xl font-extrabold text-slate-800 leading-relaxed">
+            Pertanyaan akan muncul di sini...
+          </div>
+          <div id="quiz-code-box" class="hidden mt-4 bg-slate-900 text-emerald-300 font-mono text-sm sm:text-base p-4 rounded-2xl border-2 border-slate-700 shadow-inner leading-relaxed">
+          </div>
+        </div>
+
+        <!-- Options Grid -->
+        <div id="quiz-options" class="grid grid-cols-1 gap-3">
+          <!-- Options generated by JS -->
+        </div>
+
+        <!-- Feedback & Explanation Banner -->
+        <div id="quiz-feedback" class="hidden mt-6 rounded-2xl p-4 sm:p-5 border-2 animate-pop">
+          <div class="flex items-start gap-3">
+            <div id="feedback-icon" class="text-3xl shrink-0">🎉</div>
+            <div class="flex-1">
+              <h4 id="feedback-title" class="font-display font-bold text-lg">Hebat! Jawabanmu Benar!</h4>
+              <p id="feedback-explanation" class="text-sm sm:text-base mt-1 leading-relaxed"></p>
+            </div>
+          </div>
+          <div class="mt-4 flex justify-end">
+            <button id="btn-next-quiz" type="button" onclick="nextQuizQuestion()"
+              class="btn-3d btn-primary px-6 py-3 rounded-2xl font-extrabold text-sm sm:text-base cursor-pointer">
+              Lanjut Soal Berikutnya ➡️
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- SCREEN 3: MISSION 2 - INTERACTIVE STORY CHALLENGES (5)    -->
+    <!-- ========================================================= -->
+    <section id="screen-story" class="hidden animate-pop">
+      <!-- Progress & Number Stepper Header -->
+      <div class="bg-white rounded-3xl p-4 sm:p-5 shadow-md border-2 border-amber-200 mb-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div class="flex items-center gap-2">
+            <span class="bg-amber-100 text-amber-800 font-extrabold text-xs px-3 py-1 rounded-full">
+              MISI 2: SIMULASI & ESAI CERITA
+            </span>
+            <span id="story-topic-badge" class="bg-emerald-100 text-emerald-800 font-bold text-xs px-3 py-1 rounded-full">
+              Topik
+            </span>
+          </div>
+          <span id="story-counter" class="font-display font-bold text-slate-700 text-sm sm:text-base">
+            Esai 1 / 5
+          </span>
+        </div>
+
+        <!-- Numbered Stepper Pills (1..5) -->
+        <div id="story-stepper" class="grid grid-cols-5 gap-2 mb-3">
+          <!-- Injected by JS -->
+        </div>
+
+        <div class="w-full h-3 bg-slate-100 rounded-full overflow-hidden p-0.5 border border-slate-200">
+          <div id="story-progress-bar" class="h-full bg-gradient-to-r from-amber-400 to-orange-500 rounded-full transition-all duration-500" style="width: 20%"></div>
+        </div>
+      </div>
+
+      <!-- Story Challenge Container -->
+      <div class="bg-white rounded-3xl p-5 sm:p-8 shadow-xl border-4 border-amber-200 space-y-6">
+        <div>
+          <h2 id="story-title" class="font-display text-xl sm:text-2xl font-bold text-slate-800 mb-2">
+            Judul Cerita
+          </h2>
+          <p id="story-prompt" class="text-slate-700 text-sm sm:text-base leading-relaxed bg-amber-50/80 p-4 rounded-2xl border border-amber-200">
+            Deskripsi cerita...
+          </p>
+        </div>
+
+        <!-- Interactive Simulation Area (Injected dynamically per challenge 1..5) -->
+        <div id="story-simulation-area" class="bg-slate-50 rounded-2xl p-4 sm:p-6 border-2 border-slate-200">
+        </div>
+
+        <!-- Student Written Reflection / Essay Box -->
+        <div class="bg-sky-50/80 rounded-2xl p-4 sm:p-5 border-2 border-sky-200">
+          <label id="story-essay-label" for="story-essay-input" class="block font-extrabold text-sm sm:text-base text-sky-900 mb-1.5">
+            ✍️ Tuliskan Jawaban / Alasanmu dengan Kalimat yang Jelas:
+          </label>
+          <p id="story-essay-subhint" class="text-xs text-sky-700 mb-2.5">
+            Jelaskan alasanmu secara runtut sesuai kegiatan di atas.
+          </p>
+          <textarea id="story-essay-input" rows="3" placeholder="Tulis penjelasan lengkapmu di sini..."
+            class="w-full p-3.5 rounded-xl border-2 border-sky-200 focus:border-sky-500 focus:ring-4 focus:ring-sky-100 outline-none text-sm sm:text-base text-slate-800 bg-white transition"></textarea>
+          <div class="flex flex-wrap items-center justify-between gap-2 mt-2">
+            <span id="story-word-hint" class="text-xs font-bold text-slate-500">💡 Minimal tulis 1–2 kalimat penjelasanmu sendiri.</span>
+            <button type="button" onclick="fillHelperTemplate()" class="text-xs font-extrabold text-sky-700 bg-white hover:bg-sky-100 px-3 py-1.5 rounded-xl border border-sky-200 transition cursor-pointer">
+              ✨ Gunakan Awalan Kalimat
+            </button>
+          </div>
+        </div>
+
+        <!-- Story Feedback & Ideal Answer Box -->
+        <div id="story-feedback" class="hidden rounded-2xl p-4 sm:p-5 border-2 space-y-3 animate-pop"></div>
+
+        <!-- Bottom Navigation Buttons -->
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-100">
+          <button id="btn-prev-story" type="button" onclick="prevStoryChallenge()"
+            class="px-4 py-3 rounded-2xl font-extrabold text-xs sm:text-sm bg-slate-100 hover:bg-slate-200 text-slate-700 transition cursor-pointer">
+            ⬅️ Esai Sebelumnya
+          </button>
+
+          <div class="flex flex-wrap items-center gap-3 ml-auto">
+            <button id="btn-check-story" type="button" onclick="evaluateStoryChallenge()"
+              class="btn-3d btn-amber px-6 py-3.5 rounded-2xl font-extrabold text-sm sm:text-base cursor-pointer">
+              ✅ Periksa & Simpan Jawaban
+            </button>
+
+            <button id="btn-next-story" type="button" onclick="nextStoryChallenge()"
+              class="hidden btn-3d btn-emerald px-6 py-3.5 rounded-2xl font-extrabold text-sm sm:text-base cursor-pointer">
+              Lanjut Esai Berikutnya ➡️
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- SCREEN 4: END-OF-GAME REPORT / SERTIFIKAT SKOR            -->
+    <!-- ========================================================= -->
+    <section id="screen-report" class="hidden animate-pop">
+      <div class="bg-white rounded-3xl shadow-2xl border-4 border-amber-300 overflow-hidden">
+        <!-- Certificate Banner -->
+        <div class="bg-gradient-to-r from-amber-400 via-orange-500 to-rose-500 p-6 sm:p-8 text-white text-center relative">
+          <div class="inline-block bg-white/25 backdrop-blur-xs px-4 py-1 rounded-full text-xs font-extrabold uppercase tracking-widest mb-2">
+            🏆 Sertifikat Kelulusan Petualangan Coding
+          </div>
+          <h2 class="font-display text-2xl sm:text-4xl font-bold drop-shadow-xs">
+            Selamat, <span id="report-name">Juara Coding</span>!
+          </h2>
+          <p class="text-amber-50 font-bold text-sm sm:text-base mt-1">
+            <span id="report-class">Kelas 4</span> • SDIT Tihamah Cirebon • ASLM Ganjil 2026/2027
+          </p>
+
+          <!-- Stars Display -->
+          <div id="report-stars" class="flex justify-center gap-2 text-4xl sm:text-5xl my-4 drop-shadow">
+            ⭐⭐⭐
+          </div>
+
+          <!-- Score Summary Cards -->
+          <div class="grid grid-cols-3 gap-2 sm:gap-4 max-w-lg mx-auto mt-4">
+            <div class="bg-white/20 backdrop-blur-xs rounded-2xl p-3 border border-white/30">
+              <div class="text-xs font-bold text-amber-100">Total Poin</div>
+              <div id="report-total-score" class="font-display text-2xl sm:text-3xl font-bold">0</div>
+            </div>
+            <div class="bg-white/20 backdrop-blur-xs rounded-2xl p-3 border border-white/30">
+              <div class="text-xs font-bold text-amber-100">Kuis PG</div>
+              <div id="report-quiz-accuracy" class="font-display text-2xl sm:text-3xl font-bold">0/15</div>
+            </div>
+            <div class="bg-white/20 backdrop-blur-xs rounded-2xl p-3 border border-white/30">
+              <div class="text-xs font-bold text-amber-100">Misi Cerita</div>
+              <div id="report-story-accuracy" class="font-display text-2xl sm:text-3xl font-bold">0/5</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Detailed Breakdown -->
+        <div class="p-6 sm:p-8 space-y-8">
+          <!-- Topic Mastery Bars -->
+          <div>
+            <h3 class="font-display text-xl font-bold text-slate-800 mb-4 flex items-center gap-2">
+              <span>📊</span> Penguasaan Materi per Topik
+            </h3>
+            <div id="report-topic-breakdown" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <!-- Topic bars injected by JS -->
+            </div>
+          </div>
+
+          <!-- Review of Essay Answers -->
+          <div id="report-essay-section">
+            <h3 class="font-display text-xl font-bold text-slate-800 mb-3 flex items-center gap-2">
+              <span>📝</span> Catatan Jawaban Esai Cerita Murid
+            </h3>
+            <div id="report-essay-list" class="space-y-3">
+              <!-- Essay reviews injected by JS -->
+            </div>
+          </div>
+
+          <!-- Review of Multiple Choice Answers -->
+          <div id="report-quiz-section">
+            <div class="flex items-center justify-between mb-3">
+              <h3 class="font-display text-xl font-bold text-slate-800 flex items-center gap-2">
+                <span>🔍</span> Ringkasan Jawaban Pilihan Ganda
+              </h3>
+              <button type="button" onclick="toggleQuizReview()" id="btn-toggle-review"
+                class="text-xs font-extrabold text-sky-700 bg-sky-50 hover:bg-sky-100 px-3 py-1.5 rounded-xl border border-sky-200 cursor-pointer no-print">
+                Tampilkan Detail
+              </button>
+            </div>
+            <div id="report-quiz-list" class="hidden space-y-2.5">
+              <!-- Quiz review list injected by JS -->
+            </div>
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="flex flex-wrap items-center justify-center gap-3 pt-4 border-t-2 border-slate-100 no-print">
+            <button type="button" onclick="playAgain()"
+              class="btn-3d btn-emerald px-6 py-3.5 rounded-2xl font-extrabold text-sm sm:text-base cursor-pointer">
+              🔄 Main Lagi (Acak Soal)
+            </button>
+            <button type="button" onclick="copyReportSummary()"
+              class="btn-3d btn-primary px-6 py-3.5 rounded-2xl font-extrabold text-sm sm:text-base cursor-pointer">
+              📋 Salin Hasil
+            </button>
+            <button type="button" onclick="window.print()"
+              class="btn-3d btn-amber px-6 py-3.5 rounded-2xl font-extrabold text-sm sm:text-base cursor-pointer">
+              🖨️ Cetak Hasil / Sertifikat
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="text-center text-xs text-slate-500 py-6 px-4 no-print">
+    Disusun berdasarkan Kisi-Kisi ASLM Ganjil 2026/2027 • SDIT Tihamah Cirebon • Muatan Pelajaran Coding
+  </footer>
+
+  <!-- ========================================================= -->
+  <!-- JAVASCRIPT APPLICATION LOGIC                              -->
+  <!-- ========================================================= -->
+  <script>
+    /* ============================================================
+       1. SOUND EFFECTS ENGINE (WEB AUDIO API - NO EXTERNAL URLS)
+    ============================================================ */
+    let soundEnabled = true;
+    let audioCtx = null;
+
+    function initAudio() {
+      if (!audioCtx) {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        if (AudioContext) audioCtx = new AudioContext();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+    }
+
+    function toggleSound() {
+      soundEnabled = !soundEnabled;
+      document.getElementById('sound-icon').textContent = soundEnabled ? '🔊' : '🔇';
+      if (soundEnabled) playSound('click');
+    }
+
+    function playSound(type) {
+      if (!soundEnabled) return;
+      try {
+        initAudio();
+        if (!audioCtx) return;
+
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+
+        if (type === 'click') {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(520, now);
+          osc.frequency.exponentialRampToValueAtTime(680, now + 0.08);
+          gain.gain.setValueAtTime(0.12, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
+          osc.start(now);
+          osc.stop(now + 0.09);
+        } else if (type === 'correct') {
+          // Happy arpeggio C5 - E5 - G5
+          const notes = [523.25, 659.25, 783.99];
+          notes.forEach((freq, idx) => {
+            const o = audioCtx.createOscillator();
+            const g = audioCtx.createGain();
+            o.type = 'triangle';
+            o.connect(g);
+            g.connect(audioCtx.destination);
+            o.frequency.setValueAtTime(freq, now + idx * 0.08);
+            g.gain.setValueAtTime(0.16, now + idx * 0.08);
+            g.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.08 + 0.25);
+            o.start(now + idx * 0.08);
+            o.stop(now + idx * 0.08 + 0.26);
+          });
+        } else if (type === 'wrong') {
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(220, now);
+          osc.frequency.linearRampToValueAtTime(160, now + 0.28);
+          gain.gain.setValueAtTime(0.12, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.3);
+          osc.start(now);
+          osc.stop(now + 0.3);
+        } else if (type === 'fanfare') {
+          const melody = [523.25, 659.25, 783.99, 1046.5];
+          melody.forEach((freq, i) => {
+            const o = audioCtx.createOscillator();
+            const g = audioCtx.createGain();
+            o.type = 'triangle';
+            o.connect(g);
+            g.connect(audioCtx.destination);
+            o.frequency.setValueAtTime(freq, now + i * 0.12);
+            g.gain.setValueAtTime(0.18, now + i * 0.12);
+            g.gain.exponentialRampToValueAtTime(0.001, now + i * 0.12 + 0.4);
+            o.start(now + i * 0.12);
+            o.stop(now + i * 0.12 + 0.42);
+          });
+        }
+      } catch (e) {
+        // Ignore audio block errors on strict browsers
+      }
+    }
+
+    /* ============================================================
+       2. CUSTOM MODAL HELPER (NO alert() OR confirm())
+    ============================================================ */
+    function showModal({ emoji = '🤖', title, message, buttons }) {
+      const modal = document.getElementById('custom-modal');
+      document.getElementById('modal-emoji').textContent = emoji;
+      document.getElementById('modal-title').textContent = title;
+      document.getElementById('modal-message').textContent = message;
+
+      const actionsEl = document.getElementById('modal-actions');
+      actionsEl.innerHTML = '';
+
+      buttons.forEach(btn => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.textContent = btn.label;
+        b.className = `btn-3d ${btn.style || 'btn-primary'} px-5 py-2.5 rounded-2xl font-extrabold text-sm cursor-pointer`;
+        b.onclick = () => {
+          closeModal();
+          if (btn.onClick) btn.onClick();
+        };
+        actionsEl.appendChild(b);
+      });
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeModal() {
+      const modal = document.getElementById('custom-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function confirmReturnHome() {
+      playSound('click');
+      showModal({
+        emoji: '🏠',
+        title: 'Kembali ke Layar Awal?',
+        message: 'Progres permainanmu saat ini akan diulang dari awal. Yakin ingin keluar?',
+        buttons: [
+          { label: 'Batal', style: 'bg-slate-200 text-slate-800' },
+          {
+            label: 'Ya, Kembali',
+            style: 'btn-amber',
+            onClick: () => {
+              switchScreen('screen-start');
+              document.getElementById('hud-stats').classList.add('hidden');
+              document.getElementById('btn-home-nav').classList.add('hidden');
+            }
+          }
+        ]
+      });
+    }
+
+    /* ============================================================
+       3. CURRICULUM QUESTION BANK (15 MCQs + 5 STORY MISSIONS)
+    ============================================================ */
+    const TOPICS = {
+      BK: 'Berpikir Komputasional',
+      PS: 'Pseudocode Sederhana',
+      PP: 'Pengenalan Pola',
+      PM: 'Pemecahan Masalah',
+      IP: 'Informasi Pribadi Digital',
+      ED: 'Etika Dunia Digital'
+    };
+
+    const QUIZ_BANK = [
+      {
+        id: 1,
+        topic: TOPICS.BK,
+        question: 'Berpikir komputasional adalah cara berpikir untuk menyelesaikan masalah secara logis dan terstruktur. Saat Raka ingin membuat acara pentas seni kelas, ia membagi tugas menjadi menyusun daftar tampil, menyiapkan sound system, dan mengatur konsumsi agar lebih mudah dikerjakan. Cara Raka tersebut disebut ....',
+        options: [
+          { text: 'Dekomposisi', correct: true },
+          { text: 'Abstraksi', correct: false },
+          { text: 'Pengulangan', correct: false },
+          { text: 'Debugging', correct: false }
+        ],
+        explanation: 'Dekomposisi adalah cara memecah tugas atau masalah besar menjadi bagian-bagian kecil agar lebih mudah dikerjakan.'
+      },
+      {
+        id: 2,
+        topic: TOPICS.BK,
+        question: 'Dina ingin membuat denah perjalanan dari rumah ke sekolah di kertas gambar. Ia hanya menggambar jalan utama, masjid besar, dan lampu merah, lalu tidak menggambar warna cat pagar tetangga atau daun pohon satu per satu. Tindakan Dina mengambil informasi penting saja disebut ....',
+        options: [
+          { text: 'Abstraksi', correct: true },
+          { text: 'Dekomposisi', correct: false },
+          { text: 'Pseudocode', correct: false },
+          { text: 'Evaluasi', correct: false }
+        ],
+        explanation: 'Abstraksi adalah kemampuan mengambil hal-hal penting saja dan mengabaikan detail kecil yang tidak diperlukan saat membuat denah atau peta.'
+      },
+      {
+        id: 3,
+        topic: TOPICS.BK,
+        question: 'Manakah contoh kegiatan yang menunjukkan penerapan abstraksi saat membuat peta lokasi taman bermain?',
+        options: [
+          { text: 'Hanya menampilkan pintu masuk, area ayunan, dan toilet, tanpa menggambar setiap kerikil di jalan', correct: true },
+          { text: 'Membagi tugas membeli tiket, camilan, dan air minum kepada tiga teman', correct: false },
+          { text: 'Mencatat semua langkah dari bangun tidur sampai berangkat ke taman', correct: false },
+          { text: 'Mengulang mengecek tas sebanyak lima kali sebelum berangkat', correct: false }
+        ],
+        explanation: 'Pada peta taman bermain, pintu masuk, ayunan, dan toilet adalah informasi utama, sedangkan kerikil di jalan diabaikan (abstraksi).'
+      },
+      {
+        id: 4,
+        topic: TOPICS.PS,
+        question: 'Perhatikan alur perintah logika berikut! Jika hari itu TIDAK hujan, maka tindakan yang dilakukan adalah ....',
+        code: 'MULAI\nJIKA hujan MAKA pakai jas hujan\nJIKA TIDAK MAKA pakai topi\nSELESAI',
+        options: [
+          { text: 'Memakai topi', correct: true },
+          { text: 'Memakai jas hujan', correct: false },
+          { text: 'Tidak memakai apa pun', correct: false },
+          { text: 'Memakai jas hujan dan topi bersamaan', correct: false }
+        ],
+        explanation: 'Karena syarat "hujan" tidak terpenuhi (tidak hujan), program menjalankan bagian JIKA TIDAK MAKA pakai topi.'
+      },
+      {
+        id: 5,
+        topic: TOPICS.PS,
+        question: 'Lengkapi urutan langkah membuat teh manis hangat berikut agar runtut!\n1. Masukkan kantong teh dan gula ke dalam gelas\n2. [ ... ]\n3. Aduk hingga gula larut dan teh siap diminum',
+        options: [
+          { text: 'Tuangkan air panas ke dalam gelas', correct: true },
+          { text: 'Minum teh langsung dari panci', correct: false },
+          { text: 'Masukkan es batu ke dalam gelas', correct: false },
+          { text: 'Cuci gelas setelah diminum', correct: false }
+        ],
+        explanation: 'Urutan algoritma harus logis: setelah memasukkan teh dan gula, kita perlu menuangkan air panas sebelum mengaduknya.'
+      },
+      {
+        id: 6,
+        topic: TOPICS.PS,
+        question: 'Dalam permainan kuis, aturan skornya adalah:\nJIKA jawaban benar MAKA skor ditambah 10\nJIKA TIDAK MAKA skor dikurangi 3.\nBudi memulai permainan dengan skor 15. Ia menjawab 2 soal benar dan 1 soal salah. Berapa total skor Budi sekarang?',
+        options: [
+          { text: '32', correct: true },
+          { text: '22', correct: false },
+          { text: '25', correct: false },
+          { text: '35', correct: false }
+        ],
+        explanation: 'Skor awal 15 + (2 × 10) - (1 × 3) = 15 + 20 - 3 = 32 poin!'
+      },
+      {
+        id: 7,
+        topic: TOPICS.PP,
+        question: 'Perhatikan deret angka berikut:\n4, 8, 12, [ ... ], 20, 24\nAngka yang tepat untuk mengisi bagian yang kosong adalah ....',
+        options: [
+          { text: '16', correct: true },
+          { text: '14', correct: false },
+          { text: '15', correct: false },
+          { text: '18', correct: false }
+        ],
+        explanation: 'Deret tersebut memiliki pola kelipatan 4 (ditambah 4 setiap langkah): 12 + 4 = 16.'
+      },
+      {
+        id: 8,
+        topic: TOPICS.PP,
+        question: 'Setiap hari Senin murid memakai seragam putih-merah, Selasa batik, Rabu pramuka, Kamis baju identitas, dan Jumat baju muslim/olahraga, lalu berulang minggu depannya. Hal ini merupakan contoh dari ....',
+        options: [
+          { text: 'Pola jadwal yang berulang setiap minggu', correct: true },
+          { text: 'Kesalahan pada program komputer', correct: false },
+          { text: 'Rahasia kata sandi akun digital', correct: false },
+          { text: 'Cara menghapus data pribadi', correct: false }
+        ],
+        explanation: 'Kebiasaan atau jadwal seragam yang berputar sama setiap minggu adalah contoh pengenalan pola dalam kehidupan sehari-hari.'
+      },
+      {
+        id: 9,
+        topic: TOPICS.PM,
+        question: 'Urutan 5 langkah pemecahan masalah secara sistematis yang benar adalah ....',
+        options: [
+          { text: 'Mengidentifikasi → Menganalisis → Mencari pemecahan → Menguji pemecahan → Mengevaluasi hasil', correct: true },
+          { text: 'Menganalisis → Mengidentifikasi → Menguji pemecahan → Mencari pemecahan → Mengevaluasi hasil', correct: false },
+          { text: 'Mencari pemecahan → Mengidentifikasi → Menganalisis → Mengevaluasi hasil → Menguji pemecahan', correct: false },
+          { text: 'Mengidentifikasi → Mencari pemecahan → Menganalisis → Menguji pemecahan → Mengevaluasi hasil', correct: false }
+        ],
+        explanation: 'Urutan yang tepat: 1. Mengidentifikasi, 2. Menganalisis, 3. Mencari pemecahan, 4. Menguji pemecahan, 5. Mengevaluasi hasil.'
+      },
+      {
+        id: 10,
+        topic: TOPICS.PM,
+        question: 'Tono menemukan sebuah program kalkulator yang salah saat menjumlahkan angka. Ia lalu menelusuri baris perintah untuk mencari tahu di bagian mana letak kesalahannya. Tahap yang sedang dilakukan Tono adalah ....',
+        options: [
+          { text: 'Menganalisis / mencari penyebab kesalahan', correct: true },
+          { text: 'Mengevaluasi hasil akhir', correct: false },
+          { text: 'Menyimpan dokumen', correct: false },
+          { text: 'Membuat akun baru', correct: false }
+        ],
+        explanation: 'Menelusuri baris kode untuk menemukan sumber kesalahan (bug) termasuk tahap menganalisis penyebab masalah.'
+      },
+      {
+        id: 11,
+        topic: TOPICS.PM,
+        question: 'Setelah memperbaiki bagian kode yang salah pada sebuah aplikasi, Nisa menjalankan kembali aplikasi tersebut dengan beberapa contoh angka untuk memastikan perbaikannya berhasil. Kegiatan Nisa tersebut termasuk tahap ....',
+        options: [
+          { text: 'Menguji pemecahan / menguji ulang hasil', correct: true },
+          { text: 'Mengidentifikasi masalah', correct: false },
+          { text: 'Menyembunyikan informasi pribadi', correct: false },
+          { text: 'Membuat denah sederhana', correct: false }
+        ],
+        explanation: 'Menjalankan kembali aplikasi setelah diperbaiki adalah tahap menguji pemecahan masalah.'
+      },
+      {
+        id: 12,
+        topic: TOPICS.IP,
+        question: 'Data berikut yang AMAN untuk dibagikan saat berkenalan di forum belajar anak adalah ....',
+        options: [
+          { text: 'Warna kesukaan dan hobi membaca buku', correct: true },
+          { text: 'Alamat lengkap rumah dan nomor WhatsApp orang tua', correct: false },
+          { text: 'Kata sandi akun email pribadi', correct: false },
+          { text: 'Nomor kartu pelajar dan tanggal lahir lengkap', correct: false }
+        ],
+        explanation: 'Hobi dan warna kesukaan aman dibagikan, sedangkan alamat rumah, nomor HP, dan password adalah informasi pribadi rahasia.'
+      },
+      {
+        id: 13,
+        topic: TOPICS.IP,
+        question: 'Kata sandi (password) manakah yang paling kuat menurut ciri keamanan digital?',
+        options: [
+          { text: 'R@hasia2026!', correct: true },
+          { text: '12345678', correct: false },
+          { text: 'namakuandi', correct: false },
+          { text: 'tanggallahir', correct: false }
+        ],
+        explanation: 'Kata sandi yang kuat menggabungkan huruf besar (R), huruf kecil (ahasia), angka (2026), dan simbol (@ dan !).'
+      },
+      {
+        id: 14,
+        topic: TOPICS.ED,
+        question: 'Saat kamu mengambil gambar ilustrasi dari internet untuk tugas presentasi sekolah, sikap yang tepat adalah ....',
+        options: [
+          { text: 'Mencantumkan sumber atau nama pembuat aslinya', correct: true },
+          { text: 'Mengaku bahwa gambar tersebut buatan sendiri', correct: false },
+          { text: 'Mengubah nama pembuatnya menjadi nama teman', correct: false },
+          { text: 'Menghapus bagian bawah gambar agar tidak terlihat', correct: false }
+        ],
+        explanation: 'Menghargai karya orang lain di dunia digital dilakukan dengan selalu mencantumkan sumber atau nama pembuat aslinya.'
+      },
+      {
+        id: 15,
+        topic: TOPICS.ED,
+        question: 'Di grup kelas, ada teman yang mengirim foto teman lain yang sedang terjatuh hingga terlihat memalukan dan mulai memancing ejekan. Sikap bijak yang sebaiknya kamu lakukan adalah ....',
+        options: [
+          { text: 'Tidak ikut menyebarkan, menegur dengan sopan atau melapor ke guru/wali kelas', correct: true },
+          { text: 'Ikut menertawakan dan mengirim ulang ke grup lain', correct: false },
+          { text: 'Membuat akun palsu untuk membalas mengejek', correct: false },
+          { text: 'Membiarkan saja sambil menyebarkan rumor tambahan', correct: false }
+        ],
+        explanation: 'Kita dilarang memajang foto orang lain yang memalukan maupun mengejek. Sikap bijak adalah tidak menyebarkan dan melaporkannya kepada guru.'
+      }
+    ];
+
+    /* ============================================================
+       4. GAME STATE MANAGEMENT
+    ============================================================ */
+    let gameState = {
+      playerName: '',
+      playerClass: 'Kelas 4',
+      mode: 'full', // 'full' | 'quiz' | 'story'
+      score: 0,
+      streak: 0,
+      quizQuestions: [],
+      currentQuizIdx: 0,
+      quizAnswered: false,
+      quizResults: [], // { question, topic, selectedText, correctText, isCorrect }
+      currentStoryIdx: 0,
+      storyCompleted: [false, false, false, false, false],
+      storyScores: [0, 0, 0, 0, 0],
+      storyStatuses: ['', '', '', '', ''],
+      storyEssays: ['', '', '', '', ''],
+      // Interactive states for story missions
+      story1: { shelves: [0, 0, 0], importantChoice: '', ignoreChoice: '' },
+      story2: { bank: [], selected: [] },
+      story3: { stepOrder: [], carTested: false, carFixed: false },
+      story4: { decision: '', secrets: [] },
+      story5: { violations: [], actions: [] }
+    };
+
+    function selectClass(cls) {
+      playSound('click');
+      gameState.playerClass = cls;
+      document.querySelectorAll('.class-btn').forEach(btn => {
+        if (btn.dataset.class === cls) {
+          btn.className = 'class-btn py-3 px-2 rounded-2xl border-2 border-sky-500 bg-sky-50 text-sky-700 font-extrabold text-sm transition cursor-pointer';
+        } else {
+          btn.className = 'class-btn py-3 px-2 rounded-2xl border-2 border-slate-200 bg-white text-slate-600 hover:border-sky-300 font-extrabold text-sm transition cursor-pointer';
+        }
+      });
+    }
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function switchScreen(screenId) {
+      ['screen-start', 'screen-quiz', 'screen-story', 'screen-report'].forEach(id => {
+        document.getElementById(id).classList.add('hidden');
+      });
+      document.getElementById(screenId).classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function updateHUD() {
+      document.getElementById('hud-player-info').textContent = `${gameState.playerName} • ${gameState.playerClass}`;
+      document.getElementById('hud-score').textContent = gameState.score;
+      document.getElementById('hud-streak').textContent = gameState.streak;
+      const streakBox = document.getElementById('hud-streak-box');
+      if (gameState.streak >= 2) {
+        streakBox.classList.add('scale-110', 'bg-orange-200');
+      } else {
+        streakBox.classList.remove('scale-110', 'bg-orange-200');
+      }
+    }
+
+    function startGame(mode) {
+      initAudio();
+      playSound('click');
+
+      const rawName = document.getElementById('input-name').value.trim();
+      if (!rawName) {
+        showModal({
+          emoji: '✏️',
+          title: 'Siapa Namamu?',
+          message: 'Silakan tulis nama lengkapmu terlebih dahulu sebelum memulai petualangan coding ya!',
+          buttons: [{ label: 'Siap, Tulis Nama', style: 'btn-primary' }]
+        });
+        return;
+      }
+
+      gameState.playerName = rawName;
+      gameState.mode = mode;
+      gameState.score = 0;
+      gameState.streak = 0;
+      gameState.currentQuizIdx = 0;
+      gameState.quizResults = [];
+      gameState.currentStoryIdx = 0;
+      gameState.storyCompleted = [false, false, false, false, false];
+      gameState.storyScores = [0, 0, 0, 0, 0];
+      gameState.storyStatuses = ['', '', '', '', ''];
+      gameState.storyEssays = ['', '', '', '', ''];
+
+      // Prepare shuffled options for all 15 questions
+      gameState.quizQuestions = QUIZ_BANK.map(q => ({
+        ...q,
+        shuffledOptions: shuffleArray(q.options)
+      }));
+
+      // Reset interactive story states
+      resetStoryStates();
+
+      // Show HUD
+      const hud = document.getElementById('hud-stats');
+      hud.classList.remove('hidden');
+      hud.classList.add('flex');
+      document.getElementById('btn-home-nav').classList.remove('hidden');
+      updateHUD();
+
+      if (mode === 'story') {
+        switchScreen('screen-story');
+        renderStoryChallenge(0);
+      } else {
+        switchScreen('screen-quiz');
+        renderQuizQuestion();
+      }
+    }
+
+    function playAgain() {
+      playSound('click');
+      startGame(gameState.mode);
+    }
+
+    /* ============================================================
+       6. MISSION 2: 5 INTERACTIVE STORY CHALLENGES (ENHANCED)
+    ============================================================ */
+    const STORY_META = [
+      {
+        shortTitle: '24 Buku & 3 Rak',
+        topic: `${TOPICS.BK} & ${TOPICS.PP}`,
+        title: 'Esai 1: Merapikan 24 Buku ke dalam 3 Rak',
+        prompt: 'Sore ini kamu membantu ibu merapikan 24 buku cerita ke dalam 3 rak secara berulang agar rapi dan tidak ada yang terlewat. Susun semua buku ke dalam 3 rak, pilih hal penting serta hal yang bisa diabaikan (abstraksi), lalu tuliskan penjelasanmu!',
+        essayLabel: '✍️ Jelaskan pola kerja berulang saat menyusun 24 buku, serta 1 hal penting & 1 hal yang diabaikan:',
+        essayHint: 'Contoh kata kunci: pola berulang, bergantian, 8 buku tiap rak, ukuran/jenis buku penting, warna sampul diabaikan.',
+        starter: 'Saya menyusun 24 buku dengan pola berulang yaitu memasukkan 1 buku secara bergantian ke Rak 1, Rak 2, dan Rak 3 hingga setiap rak berisi 8 buku. Hal penting yang diperhatikan adalah ',
+        keywords: ['ulang', 'rak', '8', 'ukuran', 'jenis', 'rapi', 'sampul', 'warna', 'abaikan', 'penting', 'bagi'],
+        idealAnswer: 'Saya menerapkan pola kerja berulang dengan mengambil 1 buku lalu meletakkannya secara bergantian ke Rak 1, Rak 2, dan Rak 3 hingga semua 24 buku tersusun rata (masing-masing 8 buku per rak) tanpa ada yang terlewat. Hal penting yang perlu diperhatikan adalah ukuran dan jenis/judul buku agar muat dan rapi di rak, sedangkan hal yang bisa diabaikan adalah motif atau warna-warni sampul buku.'
+      },
+      {
+        shortTitle: 'Pseudocode Pagi',
+        topic: TOPICS.PS,
+        title: 'Esai 2: Pseudocode Berangkat Sekolah Pagi Hari',
+        prompt: 'Susun blok perintah Pseudocode di bawah ini secara runtut dari MULAI hingga SELESAI untuk kegiatan persiapan berangkat sekolah di pagi hari, lalu jawab pertanyaan reflektif tentang urutan langkah!',
+        essayLabel: '✍️ Mengapa urutan langkah pseudocode di atas tidak boleh terbalik? Berikan contoh jika urutannya terbalik!',
+        essayHint: 'Contoh kata kunci: tidak logis, bingung, berangkat dulu sebelum cek tas, buku tertinggal, basah kehujanan.',
+        starter: 'Urutan langkah pseudocode tidak boleh terbalik karena ',
+        keywords: ['logis', 'runtut', 'berangkat', 'tas', 'hujan', 'tertinggal', 'salah', 'bingung', 'sebelum', 'basah'],
+        idealAnswer: 'Urutan langkah tidak boleh terbalik karena program dan kegiatan sehari-hari harus berjalan secara logis dari awal hingga akhir. Jika urutannya terbalik—misalnya berangkat sekolah lebih dulu sebelum mengecek tas atau cuaca—maka buku pelajaran bisa tertinggal atau kita kehujanan karena lupa membawa payung/jas hujan.'
+      },
+      {
+        shortTitle: 'Mobil Pintar',
+        topic: TOPICS.PM,
+        title: 'Esai 3: Memperbaiki Mobil Mainan Pintar (Lampu Merah)',
+        prompt: 'Kakak membuat mobil mainan pintar yang seharusnya berhenti saat mendeteksi warna merah, tetapi saat diuji coba mobil terus melaju! Jalankan simulasi uji coba, urutkan 5 tahap pemecahan masalah sistematis, lalu ceritakan langkah perbaikannya!',
+        essayLabel: '✍️ Ceritakan langkah sistematis untuk memperbaiki mobil mainan pintar tersebut hingga berfungsi baik:',
+        essayHint: 'Contoh kata kunci: identifikasi, analisis sensor/kode, perbaiki program berhenti, uji coba ulang, evaluasi hasil.',
+        starter: 'Untuk memperbaiki mobil mainan pintar tersebut, pertama saya mengidentifikasi masalah bahwa mobil tidak berhenti saat lampu merah. Selanjutnya saya ',
+        keywords: ['identifikasi', 'analisis', 'sensor', 'kode', 'program', 'perbaiki', 'uji', 'coba', 'evaluasi', 'berhenti', 'merah'],
+        idealAnswer: 'Pertama, mengidentifikasi masalah yaitu mobil terus melaju saat lampu merah. Kedua, menganalisis penyebabnya dengan memeriksa sensor warna dan baris kode perintah berhenti. Ketiga, mencari pemecahan dengan membersihkan sensor atau memperbaiki kode "JIKA warna merah MAKA berhenti". Keempat, menguji pemecahan dengan menjalankan ulang mobil di lintasan lampu merah. Kelima, mengevaluasi hasil untuk memastikan mobil sudah berhenti tepat di depan lampu merah.'
+      },
+      {
+        shortTitle: 'Keamanan Akun',
+        topic: TOPICS.IP,
+        title: 'Esai 4: Rayuan Hadiah 500 Koin Gratis di Game Online',
+        prompt: 'Saat bermain game online, pemain asing mengirim pesan meminta alamat rumah, nomor HP, dan password akunmu dengan iming-iming 500 koin gratis. Pilih tindakan aman pada simulasi chat, tandai data rahasia, lalu jelaskan alasan dan risikonya!',
+        essayLabel: '✍️ Menurutmu, apa yang harus kamu lakukan? Jelaskan alasan dan risiko jika permintaan tersebut dituruti!',
+        essayHint: 'Contoh kata kunci: menolak, rahasia, pribadi, dicuri, diretas, disalahgunakan, orang asing, bahaya.',
+        starter: 'Saya harus menolak permintaan tersebut dan tidak memberikan data pribadi apa pun karena ',
+        keywords: ['tolak', 'rahasia', 'pribadi', 'curi', 'retas', 'salah', 'bahaya', 'akun', 'alamat', 'password', 'orang tua'],
+        idealAnswer: 'Saya akan menolak ajakan tersebut, tidak memberikan data pribadi apa pun, serta memblokir dan melaporkannya kepada orang tua. Alasannya, alamat rumah, nomor HP, dan password adalah data pribadi yang bersifat rahasia. Jika diberikan kepada orang asing, akun game bisa dicuri/diretas dan informasi alamat rumah dapat disalahgunakan untuk kejahatan yang membahayakan keselamatan diri dan keluarga.'
+      },
+      {
+        shortTitle: 'Etika Digital',
+        topic: TOPICS.ED,
+        title: 'Esai 5: Akun Palsu & Ejekan di Dunia Digital',
+        prompt: 'Kamu melihat ada teman yang membuat akun palsu memakai nama dan foto teman lain untuk mengejek di media sosial/grup kelas. Identifikasi pelanggarannya, pilih tindakan bijak, lalu tuliskan pendapat dan sikap bijakmu!',
+        essayLabel: '✍️ Bagaimana pendapat dan sikap bijakmu jika melihat pelanggaran akun palsu & ejekan tersebut?',
+        essayHint: 'Contoh kata kunci: dilarang, melanggar etika, menyakiti, sopan, tidak menyebarkan, tegur, lapor guru.',
+        starter: 'Menurut pendapat saya, perbuatan membuat akun palsu dan mengejek orang lain sangat tidak baik karena ',
+        keywords: ['larang', 'etika', 'izin', 'ejek', 'sakit', 'sopan', 'sebar', 'tegur', 'lapor', 'guru', 'orang tua'],
+        idealAnswer: 'Menurut saya, membuat akun memakai identitas orang lain tanpa izin dan menyebarkan ejekan melanggar aturan bersosialisasi di dunia digital serta menyakiti perasaan teman. Sikap bijak saya adalah tidak ikut menertawakan atau menyebarkan postingan tersebut, mengingatkan teman pembuat akun dengan bahasa yang sopan agar menghapusnya, dan melaporkannya kepada guru atau orang tua.'
+      }
+    ];
+
+    const STORY2_CORRECT_ORDER = [
+      'MULAI',
+      'Cek perlengkapan tas dan cuaca pagi',
+      'JIKA hujan MAKA pakai jas hujan atau bawa payung',
+      'JIKA TIDAK MAKA berangkat memakai seragam seperti biasa',
+      'SELESAI'
+    ];
+
+    const STORY3_CORRECT_STEPS = [
+      '1. Mengidentifikasi masalah: Mobil tidak berhenti saat lampu merah',
+      '2. Menganalisis penyebab: Memeriksa sensor warna & kode perintah berhenti',
+      '3. Mencari pemecahan: Memperbaiki kode "JIKA merah MAKA berhenti"',
+      '4. Menguji pemecahan: Menjalankan ulang mobil di depan lampu merah',
+      '5. Mengevaluasi hasil: Memastikan mobil berhenti tepat di garis merah'
+    ];
+
+    function resetStoryStates() {
+      gameState.story1 = { shelves: [0, 0, 0], importantChoice: '', ignoreChoice: '' };
+      gameState.story2 = {
+        bank: shuffleArray([...STORY2_CORRECT_ORDER]),
+        selected: []
+      };
+      gameState.story3 = {
+        stepOrder: shuffleArray([...STORY3_CORRECT_STEPS]),
+        carTested: false,
+        carFixed: false
+      };
+      gameState.story4 = { decision: '', secrets: [] };
+      gameState.story5 = { violations: [], actions: [] };
+    }
+
+    function renderStoryStepper() {
+      const stepper = document.getElementById('story-stepper');
+      stepper.innerHTML = STORY_META.map((m, i) => {
+        const isCurrent = i === gameState.currentStoryIdx;
+        const isDone = gameState.storyCompleted[i];
+        let btnStyle = 'bg-slate-100 text-slate-600 border-slate-200 hover:border-amber-300';
+        if (isCurrent) {
+          btnStyle = 'bg-amber-500 text-white border-amber-600 shadow-xs scale-[1.02]';
+        } else if (isDone) {
+          btnStyle = 'bg-emerald-100 text-emerald-800 border-emerald-400';
+        }
+        return `
+          <button type="button" onclick="jumpToStory(${i})"
+            class="py-2 px-1.5 rounded-xl border-2 text-center transition cursor-pointer ${btnStyle}">
+            <div class="font-display font-bold text-xs sm:text-sm">
+              ${isDone ? '✅' : '📝'} No. ${i + 1}
+            </div>
+            <div class="hidden sm:block text-[10px] font-bold truncate opacity-90">${m.shortTitle}</div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function jumpToStory(idx) {
+      playSound('click');
+      // Save draft text before switching
+      const currentDraft = document.getElementById('story-essay-input').value.trim();
+      if (currentDraft) {
+        gameState.storyEssays[gameState.currentStoryIdx] = currentDraft;
+      }
+      renderStoryChallenge(idx);
+    }
+
+    function renderStoryChallenge(idx) {
+      gameState.currentStoryIdx = idx;
+      const meta = STORY_META[idx];
+
+      renderStoryStepper();
+      document.getElementById('story-topic-badge').textContent = meta.topic;
+      document.getElementById('story-counter').textContent = `Esai ${idx + 1} / 5`;
+      document.getElementById('story-progress-bar').style.width = `${((idx + 1) / 5) * 100}%`;
+      document.getElementById('story-title').textContent = meta.title;
+      document.getElementById('story-prompt').textContent = meta.prompt;
+      document.getElementById('story-essay-label').textContent = meta.essayLabel;
+      document.getElementById('story-essay-subhint').textContent = meta.essayHint;
+
+      const essayInput = document.getElementById('story-essay-input');
+      essayInput.value = gameState.storyEssays[idx] || '';
+
+      const feedbackEl = document.getElementById('story-feedback');
+      feedbackEl.classList.add('hidden');
+
+      const prevBtn = document.getElementById('btn-prev-story');
+      prevBtn.style.visibility = idx === 0 ? 'hidden' : 'visible';
+
+      const checkBtn = document.getElementById('btn-check-story');
+      const nextBtn = document.getElementById('btn-next-story');
+      checkBtn.classList.remove('hidden');
+
+      if (gameState.storyCompleted[idx]) {
+        nextBtn.classList.remove('hidden');
+      } else {
+        nextBtn.classList.add('hidden');
+      }
+      nextBtn.textContent = idx === 4 ? 'Lihat Sertifikat Hasil 🏆' : 'Lanjut Esai Berikutnya ➡️';
+
+      const simArea = document.getElementById('story-simulation-area');
+      simArea.innerHTML = '';
+
+      if (idx === 0) renderStory1Books(simArea);
+      else if (idx === 1) renderStory2Pseudocode(simArea);
+      else if (idx === 2) renderStory3SmartCar(simArea);
+      else if (idx === 3) renderStory4GameChat(simArea);
+      else if (idx === 4) renderStory5DigitalEthics(simArea);
+    }
+
+    function fillHelperTemplate() {
+      playSound('click');
+      const idx = gameState.currentStoryIdx;
+      const input = document.getElementById('story-essay-input');
+      if (!input.value.trim()) {
+        input.value = STORY_META[idx].starter;
+      }
+      input.focus();
+    }
+
+    /* --- Story 1: 24 Books into 3 Shelves + Dual Abstraction --- */
+    function renderStory1Books(container) {
+      const placed = gameState.story1.shelves.reduce((a, b) => a + b, 0);
+      const remaining = 24 - placed;
+
+      container.innerHTML = `
+        <div class="space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 bg-white p-3.5 rounded-2xl border border-slate-200">
+            <span class="font-extrabold text-xs sm:text-sm text-slate-700">
+              📚 Tumpukan Buku Tersisa: <strong class="text-sky-600 text-base sm:text-lg">${remaining}</strong> / 24 buku
+            </span>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" onclick="autoDistributeBooks()" ${remaining < 3 ? 'disabled' : ''}
+                class="px-3 py-1.5 rounded-xl bg-emerald-100 hover:bg-emerald-200 disabled:opacity-40 text-emerald-800 font-extrabold text-xs cursor-pointer">
+                🔁 Pola Berulang (+1 tiap rak)
+              </button>
+              <button type="button" onclick="fillAllBooksPattern()" ${remaining === 0 ? 'disabled' : ''}
+                class="px-3 py-1.5 rounded-xl bg-sky-100 hover:bg-sky-200 disabled:opacity-40 text-sky-800 font-extrabold text-xs cursor-pointer">
+                ⚡ Susun Rata Semua (8/rak)
+              </button>
+              <button type="button" onclick="resetBooks()"
+                class="px-3 py-1.5 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold text-xs cursor-pointer">
+                Reset
+              </button>
+            </div>
+          </div>
+
+          <!-- 3 Shelves -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            ${[0, 1, 2].map(shelfIdx => {
+              const count = gameState.story1.shelves[shelfIdx];
+              const isFull = count === 8;
+              const bookIcons = Array.from({ length: count }, (_, b) => ['📕', '📘', '📗', '📙'][b % 4]).join('');
+              return `
+                <div class="bg-amber-100/70 border-2 ${isFull ? 'border-emerald-400' : 'border-amber-300'} rounded-2xl p-3 flex flex-col justify-between min-h-[135px]">
+                  <div class="flex items-center justify-between mb-2">
+                    <span class="font-display font-bold text-amber-900">Rak ${shelfIdx + 1}</span>
+                    <span class="bg-white px-2.5 py-0.5 rounded-full text-xs font-extrabold ${isFull ? 'text-emerald-700' : 'text-amber-800'}">
+                      ${count} / 8 buku ${isFull ? '✅' : ''}
+                    </span>
+                  </div>
+                  <div class="text-lg tracking-tight leading-snug min-h-[48px] bg-amber-900/10 rounded-xl p-2 break-all">
+                    ${count > 0 ? bookIcons : '<span class="text-xs text-amber-700/70 font-semibold">Rak masih kosong</span>'}
+                  </div>
+                  <button type="button" onclick="addBookToShelf(${shelfIdx})" ${remaining === 0 ? 'disabled' : ''}
+                    class="mt-2 w-full py-2 rounded-xl bg-amber-500 hover:bg-amber-600 disabled:opacity-40 text-white font-extrabold text-xs cursor-pointer">
+                    + Taruh 1 Buku
+                  </button>
+                </div>
+              `;
+            }).join('')}
+          </div>
+
+          <!-- Two-Part Abstraction Question -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+            <div class="bg-white p-3.5 rounded-2xl border border-slate-200">
+              <p class="font-extrabold text-xs sm:text-sm text-emerald-800 mb-2">1️⃣ Pilih HAL PENTING yang diperhatikan:</p>
+              <div class="space-y-2">
+                ${[
+                  { id: 'SIZE', text: 'Mengelompokkan ukuran & jenis buku agar muat rapi di rak' },
+                  { id: 'READ', text: 'Membaca seluruh isi cerita 24 buku dari awal sampai tamat' }
+                ].map(opt => `
+                  <button type="button" onclick="selectStory1Part('importantChoice', '${opt.id}')"
+                    class="w-full text-left p-2.5 rounded-xl border-2 text-xs font-bold transition cursor-pointer ${
+                      gameState.story1.importantChoice === opt.id
+                        ? 'border-emerald-500 bg-emerald-50 text-emerald-900'
+                        : 'border-slate-200 hover:border-emerald-300 text-slate-700'
+                    }">
+                    ${opt.text}
+                  </button>
+                `).join('')}
+              </div>
+            </div>
+
+            <div class="bg-white p-3.5 rounded-2xl border border-slate-200">
+              <p class="font-extrabold text-xs sm:text-sm text-sky-800 mb-2">2️⃣ Pilih HAL YANG DIABAIKAN (Abstraksi):</p>
+              <div class="space-y-2">
+                ${[
+                  { id: 'COVER', text: 'Perbedaan warna-warni sampul & gambar hiasan buku' },
+                  { id: 'SHELF', text: 'Jumlah rak yang tersedia dan kerapian susunan buku' }
+                ].map(opt => `
+                  <button type="button" onclick="selectStory1Part('ignoreChoice', '${opt.id}')"
+                    class="w-full text-left p-2.5 rounded-xl border-2 text-xs font-bold transition cursor-pointer ${
+                      gameState.story1.ignoreChoice === opt.id
+                        ? 'border-sky-500 bg-sky-50 text-sky-900'
+                        : 'border-slate-200 hover:border-sky-300 text-slate-700'
+                    }">
+                    ${opt.text}
+                  </button>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function addBookToShelf(shelfIdx) {
+      const placed = gameState.story1.shelves.reduce((a, b) => a + b, 0);
+      if (placed < 24) {
+        playSound('click');
+        gameState.story1.shelves[shelfIdx] += 1;
+        renderStory1Books(document.getElementById('story-simulation-area'));
+      }
+    }
+
+    function autoDistributeBooks() {
+      const placed = gameState.story1.shelves.reduce((a, b) => a + b, 0);
+      if (placed + 3 <= 24) {
+        playSound('click');
+        gameState.story1.shelves[0] += 1;
+        gameState.story1.shelves[1] += 1;
+        gameState.story1.shelves[2] += 1;
+        renderStory1Books(document.getElementById('story-simulation-area'));
+      }
+    }
+
+    function fillAllBooksPattern() {
+      playSound('click');
+      gameState.story1.shelves = [8, 8, 8];
+      renderStory1Books(document.getElementById('story-simulation-area'));
+    }
+
+    function resetBooks() {
+      playSound('click');
+      gameState.story1.shelves = [0, 0, 0];
+      renderStory1Books(document.getElementById('story-simulation-area'));
+    }
+
+    function selectStory1Part(field, val) {
+      playSound('click');
+      gameState.story1[field] = val;
+      renderStory1Books(document.getElementById('story-simulation-area'));
+    }
+
+    /* --- Story 2: Tap-to-Add & Reorder Pseudocode Blocks --- */
+    function renderStory2Pseudocode(container) {
+      container.innerHTML = `
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <!-- Command Bank -->
+          <div class="bg-white p-3.5 rounded-2xl border-2 border-slate-200">
+            <div class="flex items-center justify-between mb-2">
+              <span class="font-extrabold text-xs sm:text-sm text-slate-700">📦 Bank Blok Perintah (Klik untuk memindahkan):</span>
+            </div>
+            <div class="space-y-2 min-h-[160px]">
+              ${gameState.story2.bank.length === 0
+                ? '<div class="text-xs text-emerald-700 font-bold bg-emerald-50 p-3 rounded-xl border border-emerald-200 text-center">Semua blok perintah sudah dipindahkan ke area kode! ✅</div>'
+                : gameState.story2.bank.map((line, i) => `
+                  <button type="button" onclick="pickPseudocodeBlock(${i})"
+                    class="w-full text-left bg-slate-100 hover:bg-sky-100 border border-slate-300 hover:border-sky-400 text-slate-800 font-mono text-xs p-2.5 rounded-xl transition flex items-center justify-between gap-2 cursor-pointer">
+                    <span>${line}</span>
+                    <span class="text-sky-600 font-extrabold shrink-0">+ Pilih</span>
+                  </button>
+                `).join('')
+              }
+            </div>
+          </div>
+
+          <!-- Active Pseudocode Sequence -->
+          <div class="bg-slate-900 p-3.5 rounded-2xl border-2 border-slate-700 text-white">
+            <div class="flex items-center justify-between mb-2">
+              <span class="font-extrabold text-xs sm:text-sm text-emerald-300">💻 Susunan Pseudocode Kamu:</span>
+              <button type="button" onclick="resetPseudocodeBlocks()"
+                class="text-[11px] bg-slate-800 hover:bg-slate-700 text-slate-300 px-2.5 py-1 rounded-lg font-bold cursor-pointer">
+                Reset
+              </button>
+            </div>
+            <div class="space-y-2 min-h-[160px]">
+              ${gameState.story2.selected.length === 0
+                ? '<div class="text-xs text-slate-400 italic p-4 border border-dashed border-slate-700 rounded-xl text-center">Klik blok di sebelah kiri/atas mulai dari MULAI sampai SELESAI...</div>'
+                : gameState.story2.selected.map((line, i) => `
+                  <div class="flex items-center justify-between gap-1.5 bg-slate-800 text-emerald-300 font-mono text-xs p-2.5 rounded-xl border border-slate-700">
+                    <div class="flex items-center gap-2">
+                      <span class="bg-slate-700 text-slate-300 px-1.5 py-0.5 rounded font-bold">${i + 1}</span>
+                      <span>${line}</span>
+                    </div>
+                    <div class="flex items-center gap-1 shrink-0">
+                      <button type="button" onclick="movePseudocodeBlock(${i}, -1)" ${i === 0 ? 'disabled' : ''}
+                        class="px-2 py-1 rounded bg-slate-700 hover:bg-slate-600 disabled:opacity-30 text-white cursor-pointer">⬆️</button>
+                      <button type="button" onclick="movePseudocodeBlock(${i}, 1)" ${i === gameState.story2.selected.length - 1 ? 'disabled' : ''}
+                        class="px-2 py-1 rounded bg-slate-700 hover:bg-slate-600 disabled:opacity-30 text-white cursor-pointer">⬇️</button>
+                      <button type="button" onclick="removePseudocodeBlock(${i})"
+                        class="px-2 py-1 rounded bg-rose-900/80 hover:bg-rose-700 text-rose-200 cursor-pointer">✕</button>
+                    </div>
+                  </div>
+                `).join('')
+              }
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function pickPseudocodeBlock(bankIdx) {
+      playSound('click');
+      const [item] = gameState.story2.bank.splice(bankIdx, 1);
+      gameState.story2.selected.push(item);
+      renderStory2Pseudocode(document.getElementById('story-simulation-area'));
+    }
+
+    function removePseudocodeBlock(selIdx) {
+      playSound('click');
+      const [item] = gameState.story2.selected.splice(selIdx, 1);
+      gameState.story2.bank.push(item);
+      renderStory2Pseudocode(document.getElementById('story-simulation-area'));
+    }
+
+    function movePseudocodeBlock(idx, dir) {
+      const arr = gameState.story2.selected;
+      const target = idx + dir;
+      if (target < 0 || target >= arr.length) return;
+      playSound('click');
+      [arr[idx], arr[target]] = [arr[target], arr[idx]];
+      renderStory2Pseudocode(document.getElementById('story-simulation-area'));
+    }
+
+    function resetPseudocodeBlocks() {
+      playSound('click');
+      gameState.story2.bank = shuffleArray([...STORY2_CORRECT_ORDER]);
+      gameState.story2.selected = [];
+      renderStory2Pseudocode(document.getElementById('story-simulation-area'));
+    }
+
+    /* --- Story 3: Animated Smart Car + 5 Systematic Steps --- */
+    function renderStory3SmartCar(container) {
+      const isOrderRight = JSON.stringify(gameState.story3.stepOrder) === JSON.stringify(STORY3_CORRECT_STEPS);
+      const carClass = gameState.story3.carTested
+        ? (gameState.story3.carFixed ? 'car-run-fixed' : 'car-run-bug')
+        : 'left-[4%]';
+
+      container.innerHTML = `
+        <div class="space-y-4">
+          <!-- Animated Smart Car Track -->
+          <div class="bg-slate-800 rounded-2xl p-4 text-white border-2 border-slate-700 overflow-hidden">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <span class="text-xs font-extrabold text-amber-300">
+                🚦 Lintasan Uji Mobil Pintar: ${gameState.story3.carFixed ? '✅ Kode Diperbaiki (Berhenti di Lampu Merah)' : '⚠️ Mode Error (Terus Melaju Saat Merah)'}
+              </span>
+              <button type="button" onclick="runSmartCarTest()"
+                class="px-3.5 py-1.5 rounded-xl bg-sky-500 hover:bg-sky-600 text-white font-extrabold text-xs cursor-pointer">
+                ▶️ Uji Jalan Mobil
+              </button>
+            </div>
+
+            <!-- Road Track -->
+            <div class="relative h-16 bg-slate-700 rounded-xl border-b-4 border-dashed border-slate-500 flex items-center">
+              <!-- Red Stop Line & Traffic Light at 68% -->
+              <div class="absolute left-[68%] top-0 bottom-0 w-1.5 bg-rose-500"></div>
+              <div class="absolute left-[66%] -top-1 bg-slate-900 px-1.5 py-0.5 rounded-md border border-slate-600 text-xs">
+                🔴
+              </div>
+              <!-- Car Icon -->
+              <div id="smart-car-sprite" class="absolute ${carClass} text-3xl transition-all select-none" style="transform: scaleX(-1);">
+                🚗
+              </div>
+            </div>
+            <p class="text-[11px] text-slate-300 mt-2">
+              💡 Susun 5 tahap pemecahan masalah di bawah dengan urutan yang benar, lalu klik <strong>"Uji Jalan Mobil"</strong> untuk melihat perbedaannya!
+            </p>
+          </div>
+
+          <!-- 5 Systematic Steps Ordering -->
+          <div class="space-y-2">
+            ${gameState.story3.stepOrder.map((step, i) => `
+              <div class="flex items-center justify-between gap-2 bg-white p-3 rounded-xl border-2 ${isOrderRight ? 'border-emerald-300 bg-emerald-50/40' : 'border-slate-200'}">
+                <span class="text-xs sm:text-sm font-bold text-slate-800">${step}</span>
+                <div class="flex gap-1 shrink-0">
+                  <button type="button" onclick="moveStory3Step(${i}, -1)" ${i === 0 ? 'disabled' : ''}
+                    class="px-2.5 py-1 rounded-lg bg-sky-100 hover:bg-sky-200 disabled:opacity-30 text-sky-800 font-bold cursor-pointer">⬆️</button>
+                  <button type="button" onclick="moveStory3Step(${i}, 1)" ${i === gameState.story3.stepOrder.length - 1 ? 'disabled' : ''}
+                    class="px-2.5 py-1 rounded-lg bg-sky-100 hover:bg-sky-200 disabled:opacity-30 text-sky-800 font-bold cursor-pointer">⬇️</button>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function moveStory3Step(idx, dir) {
+      const arr = gameState.story3.stepOrder;
+      const target = idx + dir;
+      if (target < 0 || target >= arr.length) return;
+      playSound('click');
+      [arr[idx], arr[target]] = [arr[target], arr[idx]];
+      gameState.story3.carTested = false;
+      renderStory3SmartCar(document.getElementById('story-simulation-area'));
+    }
+
+    function runSmartCarTest() {
+      const isOrderRight = JSON.stringify(gameState.story3.stepOrder) === JSON.stringify(STORY3_CORRECT_STEPS);
+      gameState.story3.carFixed = isOrderRight;
+      gameState.story3.carTested = false;
+      renderStory3SmartCar(document.getElementById('story-simulation-area'));
+
+      requestAnimationFrame(() => {
+        gameState.story3.carTested = true;
+        playSound(isOrderRight ? 'correct' : 'wrong');
+        renderStory3SmartCar(document.getElementById('story-simulation-area'));
+      });
+    }
+
+    /* --- Story 4: Online Game Scam Chat + Secret Data Checkboxes --- */
+    function renderStory4GameChat(container) {
+      const secretOptions = [
+        { id: 'ADDR', label: 'Alamat lengkap rumah', isSecret: true },
+        { id: 'PHONE', label: 'Nomor HP / WhatsApp', isSecret: true },
+        { id: 'PASS', label: 'Password / kata sandi akun', isSecret: true },
+        { id: 'COLOR', label: 'Warna kesukaan & hobi', isSecret: false }
+      ];
+
+      container.innerHTML = `
+        <div class="space-y-4">
+          <!-- Simulated Chat Window -->
+          <div class="bg-slate-900 rounded-2xl p-4 text-white space-y-2.5 border-2 border-slate-700">
+            <div class="flex items-center gap-2 border-b border-slate-700 pb-2">
+              <span class="w-3 h-3 rounded-full bg-rose-500"></span>
+              <span class="text-xs font-mono text-slate-300">Chat Game Online • Pemain_Asing77</span>
+            </div>
+            <div class="bg-slate-800 p-3 rounded-2xl rounded-tl-none max-w-lg text-xs sm:text-sm text-amber-200 leading-relaxed">
+              "Hai! Mau hadiah <strong>500 Koin Gratis</strong>? 🎁 Kirimkan <strong>alamat rumahmu, nomor HP, dan password akunmu</strong> ke sini ya!"
+            </div>
+          </div>
+
+          <!-- Step 1: Choose Safe Response -->
+          <div class="bg-white p-3.5 rounded-2xl border border-slate-200">
+            <p class="text-xs sm:text-sm font-extrabold text-slate-800 mb-2">1️⃣ Pilih tindakan respon chat yang aman:</p>
+            <div class="grid grid-cols-1 gap-2">
+              ${[
+                { id: 'SAFE', text: '🚫 Tolak rayuan hadiah, jangan kirim data apa pun, lalu blokir & lapor ke orang tua' },
+                { id: 'UNSAFE1', text: '📩 Kirim alamat rumah dan nomor HP saja supaya hadiahnya cepat dikirim' },
+                { id: 'UNSAFE2', text: '🔑 Berikan password akun game agar pemain asing bisa mengisi 500 koin' }
+              ].map(opt => `
+                <button type="button" onclick="selectStory4Decision('${opt.id}')"
+                  class="text-left p-3 rounded-xl border-2 text-xs sm:text-sm font-bold transition cursor-pointer ${
+                    gameState.story4.decision === opt.id
+                      ? 'border-emerald-500 bg-emerald-50 text-emerald-900'
+                      : 'border-slate-200 hover:border-sky-300 text-slate-700'
+                  }">
+                  ${opt.text}
+                </button>
+              `).join('')}
+            </div>
+          </div>
+
+          <!-- Step 2: Check Secret Data -->
+          <div class="bg-white p-3.5 rounded-2xl border border-slate-200">
+            <p class="text-xs sm:text-sm font-extrabold text-slate-800 mb-2">2️⃣ Centang 3 data rahasia yang TIDAK BOLEH diberikan ke orang asing:</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              ${secretOptions.map(item => {
+                const checked = gameState.story4.secrets.includes(item.id);
+                return `
+                  <button type="button" onclick="toggleStory4Secret('${item.id}')"
+                    class="text-left p-2.5 rounded-xl border-2 text-xs font-bold flex items-center gap-2.5 transition cursor-pointer ${
+                      checked
+                        ? 'border-rose-500 bg-rose-50 text-rose-900'
+                        : 'border-slate-200 hover:border-rose-300 text-slate-700'
+                    }">
+                    <span class="w-5 h-5 rounded-md border-2 flex items-center justify-center shrink-0 ${
+                      checked ? 'bg-rose-500 border-rose-500 text-white' : 'border-slate-300'
+                    }">${checked ? '✓' : ''}</span>
+                    <span>${item.label}</span>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function selectStory4Decision(id) {
+      playSound('click');
+      gameState.story4.decision = id;
+      renderStory4GameChat(document.getElementById('story-simulation-area'));
+    }
+
+    function toggleStory4Secret(id) {
+      playSound('click');
+      const idx = gameState.story4.secrets.indexOf(id);
+      if (idx >= 0) gameState.story4.secrets.splice(idx, 1);
+      else gameState.story4.secrets.push(id);
+      renderStory4GameChat(document.getElementById('story-simulation-area'));
+    }
+
+    /* --- Story 5: Digital Ethics (Identify Violations + Wise Actions) --- */
+    function renderStory5DigitalEthics(container) {
+      const violationList = [
+        { id: 'FAKE_ID', text: 'Membuat akun memakai identitas (nama & foto) orang lain tanpa izin' },
+        { id: 'HATE', text: 'Menyebarkan ujaran kebencian atau ejekan kepada orang lain' },
+        { id: 'SOURCE', text: 'Mencantumkan nama pembuat asli saat mengambil gambar' }
+      ];
+
+      const actionList = [
+        { id: 'NO_SHARE', text: 'Tidak ikut menyebarkan atau menertawakan postingan akun palsu' },
+        { id: 'REMIND', text: 'Mengingatkan teman dengan bahasa yang sopan' },
+        { id: 'REPORT', text: 'Melaporkan kepada guru / wali kelas atau orang tua' },
+        { id: 'REVENGE', text: 'Membuat akun palsu tandingan untuk membalas mengejek' }
+      ];
+
+      container.innerHTML = `
+        <div class="space-y-4">
+          <!-- Part 1: Identify Violations -->
+          <div class="bg-white p-3.5 rounded-2xl border border-slate-200">
+            <p class="text-xs sm:text-sm font-extrabold text-rose-800 mb-2">
+              1️⃣ Identifikasi 2 larangan utama dunia digital yang dilanggar dalam kasus tersebut:
+            </p>
+            <div class="space-y-2">
+              ${violationList.map(v => {
+                const selected = gameState.story5.violations.includes(v.id);
+                return `
+                  <button type="button" onclick="toggleStory5List('violations', '${v.id}')"
+                    class="w-full text-left p-2.5 rounded-xl border-2 text-xs sm:text-sm font-bold flex items-center gap-2.5 transition cursor-pointer ${
+                      selected
+                        ? 'border-rose-500 bg-rose-50 text-rose-900'
+                        : 'border-slate-200 hover:border-rose-300 text-slate-700'
+                    }">
+                    <span class="w-5 h-5 rounded-md border-2 flex items-center justify-center shrink-0 ${
+                      selected ? 'bg-rose-500 border-rose-500 text-white' : 'border-slate-300'
+                    }">${selected ? '✓' : ''}</span>
+                    <span>${v.text}</span>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          </div>
+
+          <!-- Part 2: Choose Wise Actions -->
+          <div class="bg-white p-3.5 rounded-2xl border border-slate-200">
+            <p class="text-xs sm:text-sm font-extrabold text-emerald-800 mb-2">
+              2️⃣ Pilih 3 sikap bijak yang harus kamu lakukan:
+            </p>
+            <div class="space-y-2">
+              ${actionList.map(a => {
+                const selected = gameState.story5.actions.includes(a.id);
+                return `
+                  <button type="button" onclick="toggleStory5List('actions', '${a.id}')"
+                    class="w-full text-left p-2.5 rounded-xl border-2 text-xs sm:text-sm font-bold flex items-center gap-2.5 transition cursor-pointer ${
+                      selected
+                        ? 'border-emerald-500 bg-emerald-50 text-emerald-900'
+                        : 'border-slate-200 hover:border-emerald-300 text-slate-700'
+                    }">
+                    <span class="w-5 h-5 rounded-md border-2 flex items-center justify-center shrink-0 ${
+                      selected ? 'bg-emerald-500 border-emerald-500 text-white' : 'border-slate-300'
+                    }">${selected ? '✓' : ''}</span>
+                    <span>${a.text}</span>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function toggleStory5List(listKey, id) {
+      playSound('click');
+      const arr = gameState.story5[listKey];
+      const idx = arr.indexOf(id);
+      if (idx >= 0) arr.splice(idx, 1);
+      else arr.push(id);
+      renderStory5DigitalEthics(document.getElementById('story-simulation-area'));
+    }
+
+    /* --- Evaluate Story Challenge (Interactive + Smart Keyword Essay Scoring) --- */
+    function evaluateStoryChallenge() {
+      const idx = gameState.currentStoryIdx;
+      const meta = STORY_META[idx];
+      const essayText = document.getElementById('story-essay-input').value.trim();
+
+      if (essayText.length < 15) {
+        playSound('wrong');
+        showModal({
+          emoji: '✍️',
+          title: 'Jawaban Esai Masih Terlalu Singkat',
+          message: 'Tuliskan dulu penjelasan atau alasanmu di kotak jawaban dengan kalimat yang jelas (minimal 1–2 kalimat) ya!',
+          buttons: [{ label: 'Siap, Saya Lengkapi', style: 'btn-primary' }]
+        });
+        return;
+      }
+
+      // 1. Evaluate Interactive Simulation (Max 10 pts)
+      let simPoints = 0;
+      let simHint = '';
+
+      if (idx === 0) {
+        const s = gameState.story1.shelves;
+        const equalBooks = s[0] === 8 && s[1] === 8 && s[2] === 8;
+        const rightImp = gameState.story1.importantChoice === 'SIZE';
+        const rightIgn = gameState.story1.ignoreChoice === 'COVER';
+        if (equalBooks) simPoints += 4;
+        if (rightImp) simPoints += 3;
+        if (rightIgn) simPoints += 3;
+        if (simPoints < 10) {
+          simHint = 'Pastikan 24 buku sudah dibagi rata (8 buku per rak), pilih hal penting (ukuran & jenis buku), serta hal yang diabaikan (warna sampul).';
+        }
+      } else if (idx === 1) {
+        const sel = gameState.story2.selected;
+        if (JSON.stringify(sel) === JSON.stringify(STORY2_CORRECT_ORDER)) {
+          simPoints = 10;
+        } else {
+          simHint = 'Susun ke-5 blok pseudocode secara berurutan: MULAI → Cek perlengkapan tas dan cuaca pagi → JIKA hujan... → JIKA TIDAK... → SELESAI.';
+        }
+      } else if (idx === 2) {
+        const ord = gameState.story3.stepOrder;
+        if (JSON.stringify(ord) === JSON.stringify(STORY3_CORRECT_STEPS)) {
+          simPoints = 10;
+          gameState.story3.carFixed = true;
+          gameState.story3.carTested = true;
+          renderStory3SmartCar(document.getElementById('story-simulation-area'));
+        } else {
+          simHint = 'Urutkan 5 tahap pemecahan masalah: 1. Mengidentifikasi → 2. Menganalisis → 3. Mencari pemecahan → 4. Menguji pemecahan → 5. Mengevaluasi hasil.';
+        }
+      } else if (idx === 3) {
+        const rightDec = gameState.story4.decision === 'SAFE';
+        const sec = gameState.story4.secrets;
+        const rightSec = sec.length === 3 && sec.includes('ADDR') && sec.includes('PHONE') && sec.includes('PASS');
+        if (rightDec) simPoints += 5;
+        if (rightSec) simPoints += 5;
+        if (simPoints < 10) {
+          simHint = 'Pilih tindakan menolak & lapor orang tua, serta centang tepat 3 data rahasia (Alamat rumah, Nomor HP, dan Password).';
+        }
+      } else if (idx === 4) {
+        const v = gameState.story5.violations;
+        const a = gameState.story5.actions;
+        const rightV = v.length === 2 && v.includes('FAKE_ID') && v.includes('HATE');
+        const rightA = a.length === 3 && a.includes('NO_SHARE') && a.includes('REMIND') && a.includes('REPORT');
+        if (rightV) simPoints += 5;
+        if (rightA) simPoints += 5;
+        if (simPoints < 10) {
+          simHint = 'Pilih 2 larangan yang dilanggar (akun identitas orang lain tanpa izin & ejekan) serta 3 sikap bijak (tidak menyebarkan, mengingatkan sopan, lapor guru/orang tua).';
+        }
+      }
+
+      // Require interactive simulation to be completed accurately before saving
+      if (simPoints < 10) {
+        playSound('wrong');
+        const feedbackEl = document.getElementById('story-feedback');
+        feedbackEl.className = 'rounded-2xl p-4 border-2 border-rose-300 bg-rose-50 text-rose-900 text-sm sm:text-base animate-shake';
+        feedbackEl.innerHTML = `
+          <div class="font-extrabold">💡 Simulasi Interaktif Belum Tepat (${simPoints}/10 Poin Simulasi)</div>
+          <p class="mt-1">${simHint}</p>
+        `;
+        feedbackEl.classList.remove('hidden');
+        return;
+      }
+
+      // 2. Evaluate Student Written Essay via Keywords & Length (Max 10 pts)
+      const lowerEssay = essayText.toLowerCase();
+      const matchedKeywords = meta.keywords.filter(kw => lowerEssay.includes(kw));
+      let essayPoints = 6;
+      if (matchedKeywords.length >= 3 && essayText.length >= 45) essayPoints = 10;
+      else if (matchedKeywords.length >= 2 || essayText.length >= 30) essayPoints = 8;
+
+      const totalEarned = simPoints + essayPoints; // 16 to 20 points
+      let statusBadge = 'Sangat Tepat 🌟';
+      let badgeColor = 'bg-emerald-600 text-white';
+      if (totalEarned < 18) {
+        statusBadge = 'Sudah Bagus 👍';
+        badgeColor = 'bg-sky-600 text-white';
+      }
+
+      // Update game score fairly (adjust delta if re-submitted)
+      const prevScore = gameState.storyScores[idx] || 0;
+      gameState.score += (totalEarned - prevScore);
+      gameState.storyScores[idx] = totalEarned;
+      gameState.storyStatuses[idx] = statusBadge;
+      gameState.storyEssays[idx] = essayText;
+
+      if (!gameState.storyCompleted[idx]) {
+        gameState.storyCompleted[idx] = true;
+        gameState.streak += 1;
+      }
+      updateHUD();
+      renderStoryStepper();
+      playSound('correct');
+
+      const feedbackEl = document.getElementById('story-feedback');
+      feedbackEl.className = 'rounded-2xl p-4 sm:p-5 border-2 border-emerald-300 bg-emerald-50 text-emerald-950 space-y-3 animate-pop';
+      feedbackEl.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="font-display font-bold text-base sm:text-lg text-emerald-900">
+            🎉 Jawaban Esai Tersimpan! (+${totalEarned} Poin)
+          </div>
+          <span class="px-3 py-1 rounded-full text-xs font-extrabold ${badgeColor}">
+            Status: ${statusBadge}
+          </span>
+        </div>
+        <div class="bg-white/90 p-3.5 rounded-xl border border-emerald-200 text-xs sm:text-sm text-slate-800 leading-relaxed">
+          <div class="font-extrabold text-emerald-800 mb-1">📘 Contoh Jawaban Ideal / Pembahasan Guru:</div>
+          <p>${meta.idealAnswer}</p>
+        </div>
+      `;
+      feedbackEl.classList.remove('hidden');
+
+      document.getElementById('btn-next-story').classList.remove('hidden');
+    }
+
+    function prevStoryChallenge() {
+      playSound('click');
+      if (gameState.currentStoryIdx > 0) {
+        const draft = document.getElementById('story-essay-input').value.trim();
+        if (draft) gameState.storyEssays[gameState.currentStoryIdx] = draft;
+        renderStoryChallenge(gameState.currentStoryIdx - 1);
+      }
+    }
+
+    function nextStoryChallenge() {
+      playSound('click');
+      if (gameState.currentStoryIdx < 4) {
+        renderStoryChallenge(gameState.currentStoryIdx + 1);
+      } else {
+        finishGame();
+      }
+    }
+
+    /* ============================================================
+       7. END-OF-GAME REPORT & CONFETTI CELEBRATION
+    ============================================================ */
+    function finishGame() {
+      playSound('fanfare');
+      switchScreen('screen-report');
+      launchConfetti();
+
+      document.getElementById('report-name').textContent = gameState.playerName;
+      document.getElementById('report-class').textContent = gameState.playerClass;
+      document.getElementById('report-total-score').textContent = gameState.score;
+
+      const correctQuizCount = gameState.quizResults.filter(r => r.isCorrect).length;
+      const completedStoryCount = gameState.storyCompleted.filter(Boolean).length;
+
+      document.getElementById('report-quiz-accuracy').textContent =
+        gameState.mode === 'story' ? '-' : `${correctQuizCount}/15`;
+      document.getElementById('report-story-accuracy').textContent =
+        gameState.mode === 'quiz' ? '-' : `${completedStoryCount}/5`;
+
+      // Calculate Stars
+      let maxPossible = 0;
+      if (gameState.mode === 'full') maxPossible = 250;
+      else if (gameState.mode === 'quiz') maxPossible = 150;
+      else maxPossible = 100;
+
+      const ratio = gameState.score / maxPossible;
+      let stars = '⭐⭐⭐';
+      if (ratio >= 0.85) stars = '⭐⭐⭐⭐⭐';
+      else if (ratio >= 0.65) stars = '⭐⭐⭐⭐';
+      else if (ratio >= 0.4) stars = '⭐⭐⭐';
+      else stars = '⭐⭐';
+      document.getElementById('report-stars').textContent = stars;
+
+      // Render Topic Breakdown
+      const breakdownEl = document.getElementById('report-topic-breakdown');
+      breakdownEl.innerHTML = '';
+
+      Object.values(TOPICS).forEach(topicName => {
+        const qItems = gameState.quizResults.filter(r => r.topic === topicName);
+        const qCorrect = qItems.filter(r => r.isCorrect).length;
+
+        // Also map story missions to topics
+        let storyBonusTotal = 0;
+        let storyBonusGot = 0;
+        if (gameState.mode !== 'quiz') {
+          if (topicName === TOPICS.BK || topicName === TOPICS.PP) {
+            storyBonusTotal = 1;
+            storyBonusGot = gameState.storyCompleted[0] ? 1 : 0;
+          } else if (topicName === TOPICS.PS) {
+            storyBonusTotal = 1;
+            storyBonusGot = gameState.storyCompleted[1] ? 1 : 0;
+          } else if (topicName === TOPICS.PM) {
+            storyBonusTotal = 1;
+            storyBonusGot = gameState.storyCompleted[2] ? 1 : 0;
+          } else if (topicName === TOPICS.IP) {
+            storyBonusTotal = 1;
+            storyBonusGot = gameState.storyCompleted[3] ? 1 : 0;
+          } else if (topicName === TOPICS.ED) {
+            storyBonusTotal = 1;
+            storyBonusGot = gameState.storyCompleted[4] ? 1 : 0;
+          }
+        }
+
+        const totalTasks = qItems.length + storyBonusTotal;
+        const doneTasks = qCorrect + storyBonusGot;
+        const pct = totalTasks > 0 ? Math.round((doneTasks / totalTasks) * 100) : 100;
+
+        breakdownEl.innerHTML += `
+          <div class="bg-slate-50 p-3.5 rounded-2xl border border-slate-200">
+            <div class="flex justify-between items-center text-xs sm:text-sm font-extrabold text-slate-700 mb-1.5">
+              <span>${topicName}</span>
+              <span class="text-sky-700">${pct}%</span>
+            </div>
+            <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden">
+              <div class="h-full bg-gradient-to-r from-emerald-400 to-sky-500 rounded-full" style="width: ${pct}%"></div>
+            </div>
+          </div>
+        `;
+      });
+
+      // Render Essay Section
+      const essaySection = document.getElementById('report-essay-section');
+      const essayList = document.getElementById('report-essay-list');
+      if (gameState.mode === 'quiz') {
+        essaySection.classList.add('hidden');
+      } else {
+        essaySection.classList.remove('hidden');
+        essayList.innerHTML = STORY_META.map((m, i) => `
+          <div class="bg-amber-50/70 p-4 rounded-2xl border border-amber-200 space-y-1.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="font-extrabold text-xs sm:text-sm text-amber-900">${m.title}</span>
+              <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-white border border-amber-300 text-amber-800">
+                ${gameState.storyStatuses[i] || 'Belum Dinilai'} (${gameState.storyScores[i]}/20 Poin)
+              </span>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-800 bg-white/80 p-2.5 rounded-xl border border-amber-100">
+              <strong>Jawaban Murid:</strong> "${gameState.storyEssays[i] || 'Belum diisi'}"
+            </p>
+          </div>
+        `).join('');
+      }
+
+      // Render Quiz Section
+      const quizSection = document.getElementById('report-quiz-section');
+      const quizList = document.getElementById('report-quiz-list');
+      if (gameState.mode === 'story') {
+        quizSection.classList.add('hidden');
+      } else {
+        quizSection.classList.remove('hidden');
+        quizList.innerHTML = gameState.quizResults.map((r, i) => `
+          <div class="p-3.5 rounded-2xl border ${r.isCorrect ? 'border-emerald-200 bg-emerald-50/60' : 'border-rose-200 bg-rose-50/60'} text-xs sm:text-sm">
+            <div class="font-extrabold text-slate-800 mb-1">
+              ${r.isCorrect ? '✅' : '❌'} Soal ${i + 1} (${r.topic})
+            </div>
+            <p class="text-slate-600 mb-1">${r.question}</p>
+            <p class="font-bold ${r.isCorrect ? 'text-emerald-800' : 'text-rose-800'}">
+              Jawabanmu: ${r.selectedText}
+            </p>
+            ${!r.isCorrect ? `<p class="font-bold text-emerald-700 mt-0.5">Kunci Benar: ${r.correctText}</p>` : ''}
+          </div>
+        `).join('');
+      }
+    }
+
+    function toggleQuizReview() {
+      playSound('click');
+      const list = document.getElementById('report-quiz-list');
+      const btn = document.getElementById('btn-toggle-review');
+      if (list.classList.contains('hidden')) {
+        list.classList.remove('hidden');
+        btn.textContent = 'Sembunyikan Detail';
+      } else {
+        list.classList.add('hidden');
+        btn.textContent = 'Tampilkan Detail';
+      }
+    }
+
+    function copyReportSummary() {
+      playSound('click');
+      const correctQuizCount = gameState.quizResults.filter(r => r.isCorrect).length;
+      const completedStoryCount = gameState.storyCompleted.filter(Boolean).length;
+
+      let summary = `🏆 HASIL PETUALANGAN CODING SDIT TIHAMAH (ASLM GANJIL 2026/2027)\n`;
+      summary += `Nama: ${gameState.playerName}\n`;
+      summary += `Kelas: ${gameState.playerClass}\n`;
+      summary += `Total Poin: ${gameState.score}\n`;
+      if (gameState.mode !== 'story') summary += `Kuis Pilihan Ganda: ${correctQuizCount}/15 Benar\n`;
+      if (gameState.mode !== 'quiz') {
+        summary += `Misi Esai Cerita: ${completedStoryCount}/5 Selesai\n\nCatatan Jawaban Esai:\n`;
+        STORY_META.forEach((m, i) => {
+          summary += `${i + 1}. ${m.title} [${gameState.storyScores[i]}/20 Poin]: "${gameState.storyEssays[i] || '-'}"\n`;
+        });
+      }
+
+      // Clipboard helper using textarea + execCommand('copy') for iframe compatibility
+      const tempArea = document.createElement('textarea');
+      tempArea.value = summary;
+      tempArea.style.position = 'fixed';
+      tempArea.style.left = '-9999px';
+      document.body.appendChild(tempArea);
+      tempArea.select();
+      try {
+        document.execCommand('copy');
+        showModal({
+          emoji: '📋',
+          title: 'Hasil Berhasil Disalin!',
+          message: 'Ringkasan nilai dan jawabanmu sudah disalin ke clipboard. Kamu bisa menempelkannya (Paste) ke WhatsApp atau dokumen tugas.',
+          buttons: [{ label: 'Mantap!', style: 'btn-emerald' }]
+        });
+      } catch (err) {
+        showModal({
+          emoji: '🖨️',
+          title: 'Gunakan Tombol Cetak',
+          message: 'Silakan gunakan tombol "Cetak Hasil / Sertifikat" untuk menyimpan hasil latihanmu.',
+          buttons: [{ label: 'Oke', style: 'btn-primary' }]
+        });
+      }
+      document.body.removeChild(tempArea);
+    }
+
+    /* ============================================================
+       8. CONFETTI PARTICLE ANIMATION
+    ============================================================ */
+    function launchConfetti() {
+      const canvas = document.getElementById('confetti-canvas');
+      const ctx = canvas.getContext('2d');
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+
+      const colors = ['#38bdf8', '#facc15', '#34d399', '#f472b6', '#a78bfa', '#fb923c'];
+      const pieces = Array.from({ length: 110 }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height - canvas.height,
+        w: Math.random() * 10 + 6,
+        h: Math.random() * 6 + 4,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        vy: Math.random() * 3.5 + 2,
+        vx: (Math.random() - 0.5) * 2.5,
+        angle: Math.random() * Math.PI * 2,
+        vAngle: (Math.random() - 0.5) * 0.15
+      }));
+
+      let frames = 0;
+      function animateConfetti() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        pieces.forEach(p => {
+          p.y += p.vy;
+          p.x += p.vx;
+          p.angle += p.vAngle;
+
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.angle);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+          ctx.restore();
+        });
+
+        frames++;
+        if (frames < 190) {
+          requestAnimationFrame(animateConfetti);
+        } else {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+      }
+      animateConfetti();
+    }
+
+    window.addEventListener('resize', () => {
+      const canvas = document.getElementById('confetti-canvas');
+      if (canvas) {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+      }
+    });
+  </script>
+</body>
+</html>
